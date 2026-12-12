@@ -22,12 +22,14 @@ sub vcl_recv {
         return (pass);
     }
     
-    if (req.http.Cookie && req.http.Cookie ~ "(^|; )access_token=") {
-        set req.http.X-Authenticated = "1";
-    } else if (req.http.Authorization) {
-        set req.http.X-Authenticated = "1";
+    if (req.http.Authorization || req.http.Cookie ~ "(^|;)\s*access_token\s*=") {
+        return (pass);
+    }
+
+    if (req.http.Cookie ~ "(^|;)\s*theme=light\s*(;|$)") {
+        set req.http.Cookie = "theme=light";
     } else {
-        set req.http.X-Authenticated = "0";
+        unset req.http.Cookie;
     }
 
     return (hash);
@@ -36,8 +38,8 @@ sub vcl_recv {
 sub vcl_hash {
     hash_data(req.http.host);
     hash_data(req.url);
-    if (req.http.X-Authenticated) {
-        hash_data(req.http.X-Authenticated);
+    if (req.http.Cookie) {
+        hash_data(req.http.Cookie);
     }
 }
 
