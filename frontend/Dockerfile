@@ -19,8 +19,8 @@ RUN bun run build
 FROM oven/bun:1.4.5-alpine
 WORKDIR /app
 
-RUN apk upgrade --no-cache && apk add --no-cache varnish \
-    && addgroup -S app && adduser -S app -G app
+RUN apk upgrade --no-cache && addgroup -S -g 102 app && adduser -S -u 101 -G app app \
+    && apk add --no-cache varnish
 
 COPY --from=builder --chown=app:app /app/.next/standalone ./
 COPY --from=builder --chown=app:app /app/.next/static ./.next/static
