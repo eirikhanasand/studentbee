@@ -133,7 +133,7 @@ function Files({ courseId, studyable }: { courseId: number | null, studyable: bo
 }
 
 function FileListHeader({ course, studyable, displayInputField, setDisplayInputField, input, setInput, inputRef, createFile }:
-FileListHeaderProps)
+    FileListHeaderProps)
 {
     return (
         <div className='flex flex-col gap-2 border-b border-login-800/50 pb-4'>
