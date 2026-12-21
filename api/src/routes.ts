@@ -38,7 +38,6 @@ import bulkExport from './handlers/course/bulkExport.ts'
  * @param fastify Fastify Instance
  * @param _ Fastify Plugin Options
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default async function apiRoutes(fastify: FastifyInstance, _: FastifyPluginOptions) {
     // index
     fastify.get('/', getIndex)

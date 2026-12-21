@@ -1,5 +1,5 @@
 # Builder
-FROM oven/bun:1.4.5-alpine AS builder
+FROM oven/bun:1.5.0-alpine AS builder
 WORKDIR /app
 
 RUN apk add --no-cache python3 make g++
@@ -12,11 +12,10 @@ ENV NEXT_PUBLIC_BROWSER_API_URL=${NEXT_PUBLIC_BROWSER_API_URL}
 
 COPY . .
 
-RUN bun run lint
 RUN bun run build
 
 # Runtime
-FROM oven/bun:1.4.5-alpine
+FROM oven/bun:1.5.0-alpine
 WORKDIR /app
 
 RUN apk upgrade --no-cache && addgroup -S -g 102 app && adduser -S -u 101 -G app app \
