@@ -20,7 +20,8 @@ export default async function commentsHandler(req: FastifyRequest, res: FastifyR
     const userId = req.user?.id ?? null
 
     try {
-        const result = await run(`
+        const result = await run(
+            `
             SELECT c.id,
                    c.card_id AS "cardId",
                    c.parent_id AS "parentId",
@@ -36,7 +37,9 @@ export default async function commentsHandler(req: FastifyRequest, res: FastifyR
             WHERE c.card_id = $1
             GROUP BY c.id, u.name
             ORDER BY c.created_at ASC;
-        `, [cardId, userId])
+        `,
+            [cardId, userId]
+        )
 
         const rows = result.rows as CommentRow[]
         const commentById: Record<number, Comment> = {}

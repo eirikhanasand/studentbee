@@ -2,18 +2,17 @@ import { Trash2 } from 'lucide-react'
 import { Dispatch, SetStateAction } from 'react'
 
 type CardsProps = {
-    card: Card,
-    cards: Card[],
+    card: Card
+    cards: Card[]
     setEditing: Dispatch<SetStateAction<Course>>
     handleClick: (index: number) => void
 }
 
 export default function Cards({ card: editCard, cards, setEditing, handleClick }: CardsProps) {
-
     function handleRemove(index: number) {
         const updatedCards = [...cards]
         updatedCards.splice(index, 1)
-        setEditing(prev => ({ ...prev, cards: updatedCards }))
+        setEditing((prev) => ({ ...prev, cards: updatedCards }))
     }
 
     return (
@@ -31,8 +30,11 @@ export default function Cards({ card: editCard, cards, setEditing, handleClick }
                             key={index}
                             className={`
                                 group relative flex items-center p-3 rounded-lg cursor-pointer transition-all
-                                ${isSelected ? 'bg-login-800 border border-login' :
-                            'bg-login-800 border border-transparent hover:border-login-600'}
+                                ${
+                                    isSelected
+                                        ? 'bg-login-800 border border-login'
+                                        : 'bg-login-800 border border-transparent hover:border-login-600'
+                                }
                             `}
                             onClick={() => handleClick(index)}
                         >
@@ -41,13 +43,9 @@ export default function Cards({ card: editCard, cards, setEditing, handleClick }
                                     <span className='text-login font-mono text-sm font-bold'>
                                         {(index + 1).toString().padStart(2, '0')}
                                     </span>
-                                    <span className='text-xs text-login-400'>
-                                        {card.alternatives.length} alternatives
-                                    </span>
+                                    <span className='text-xs text-login-400'>{card.alternatives.length} alternatives</span>
                                 </div>
-                                <p className='text-sm text-login-200 line-clamp-2'>
-                                    {card.question || 'No question text'}
-                                </p>
+                                <p className='text-sm text-login-200 line-clamp-2'>{card.question || 'No question text'}</p>
                             </div>
 
                             <button

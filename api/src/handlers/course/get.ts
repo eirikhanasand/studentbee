@@ -17,14 +17,17 @@ type CourseParam = {
 export default async function courseHandler(req: FastifyRequest, res: FastifyReply) {
     const { id, code } = req.params as CourseParam
     if (isNaN(id || 0)) {
-        return res.status(400).send({ error: `
+        return res.status(400).send({
+            error: `
             ID must be a number. To use a code use the course/code/id endpoint
             instead of this one (course/id).
-        ` })
+        `
+        })
     }
 
     try {
-        const result = await run(`
+        const result = await run(
+            `
             SELECT c.*,
                 COALESCE(json_agg(
                     DISTINCT jsonb_build_object(
@@ -56,7 +59,9 @@ export default async function courseHandler(req: FastifyRequest, res: FastifyRep
             LEFT JOIN card_votes cv ON cards.id = cv.card_id
             WHERE ${id ? 'c.id' : 'c.code'} = $1
             GROUP BY c.id
-        `, [id || code?.toUpperCase(), req.user?.id])
+        `,
+            [id || code?.toUpperCase(), req.user?.id]
+        )
 
         if (!result.rowCount) {
             return res.status(404).send({ error: 'Course not found' })

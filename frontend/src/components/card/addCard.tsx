@@ -110,7 +110,7 @@ export default function AddCard({
                         courseId={courseId}
                         value={card.question.split('\n')}
                         customSaveLogic={true}
-                        save={() => { }}
+                        save={() => {}}
                         onChange={updateQuestion}
                         hideSaveButton={true}
                         forceEditMode={true}
@@ -133,32 +133,31 @@ export default function AddCard({
                         }
 
                         return (
-                            <div key={index} className='flex items-center gap-2 bg-login-800 p-2 rounded-lg border
+                            <div
+                                key={index}
+                                className='flex items-center gap-2 bg-login-800 p-2 rounded-lg border
                                 border-login-700 group hover:border-login-600 transition-colors'
                             >
                                 <span className='text-login-400 w-6 text-center'>{index + 1}</span>
-                                <button
-                                    onClick={() => handleAlternativeClick(index)}
-                                    className='flex-1 text-left text-white truncate'
-                                >
+                                <button onClick={() => handleAlternativeClick(index)} className='flex-1 text-left text-white truncate'>
                                     {alternative}
                                 </button>
                                 <div className='flex items-center gap-2'>
-                                    {isCorrect ?
+                                    {isCorrect ? (
                                         <button
                                             className='text-green-500 hover:text-green-400 transition-colors'
                                             onClick={() => removeCorrect(index)}
                                         >
                                             <CheckSquare size={20} />
                                         </button>
-                                        :
+                                    ) : (
                                         <button
                                             className='text-login-400 hover:text-login-300 transition-colors'
                                             onClick={() => addCorrect(index)}
                                         >
                                             <Square size={20} />
                                         </button>
-                                    }
+                                    )}
                                     <button
                                         className='text-login-400 hover:text-red-500 transition-colors'
                                         onClick={() => removeAlternative(index)}
@@ -182,9 +181,11 @@ export default function AddCard({
             </div>
 
             <button
-                className={(isSaved || isEmpty || !card.question) ?
-                    'w-full py-3 text-white font-bold rounded-lg transition-colors mt-4 bg-login-700 hover:bg-login-700/90' :
-                    'w-full py-3 text-white font-bold rounded-lg transition-colors mt-4 bg-login hover:bg-login/80'}
+                className={
+                    isSaved || isEmpty || !card.question
+                        ? 'w-full py-3 text-white font-bold rounded-lg transition-colors mt-4 bg-login-700 hover:bg-login-700/90'
+                        : 'w-full py-3 text-white font-bold rounded-lg transition-colors mt-4 bg-login hover:bg-login/80'
+                }
                 onClick={handleSubmit}
             >
                 {isEditing ? 'Update Card' : 'Add Card'}

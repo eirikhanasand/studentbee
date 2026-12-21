@@ -1,11 +1,6 @@
 'use server'
 
-import {
-    deleteWrapper,
-    getWrapper,
-    postWrapper,
-    putWrapper,
-} from './apiWrapper'
+import { deleteWrapper, getWrapper, postWrapper, putWrapper } from './apiWrapper'
 
 type ErrorResponse = {
     error: string
@@ -54,7 +49,7 @@ export async function deleteCourse({ id }: { id: number }): Promise<{ id: string
 }
 
 // Cards
-export async function sendCardVote(data: { cardId: number, vote: boolean }) {
+export async function sendCardVote(data: { cardId: number; vote: boolean }) {
     return await postWrapper({ path: '/vote/card', data })
 }
 
@@ -63,7 +58,7 @@ export async function getComments(cardId: number): Promise<CardComment[] | Error
     return await getWrapper({ path: `/comments/${cardId}` })
 }
 
-export async function postComment(data: { cardId: number, content: string, parent?: number }) {
+export async function postComment(data: { cardId: number; content: string; parent?: number }) {
     return await postWrapper({ path: '/comment', data })
 }
 
@@ -71,7 +66,7 @@ export async function deleteComment({ id }: { id: number }) {
     return await deleteWrapper({ path: '/comment', data: { commentId: id } })
 }
 
-export async function postCommentVote(data: { commentId: number, vote: boolean }) {
+export async function postCommentVote(data: { commentId: number; vote: boolean }) {
     return await postWrapper({ path: '/vote/comment', data })
 }
 

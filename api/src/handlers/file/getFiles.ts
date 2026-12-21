@@ -22,21 +22,18 @@ export default async function filesHandler(req: FastifyRequest, res: FastifyRepl
     }
 
     try {
-        const { rows } = await run(
-            'SELECT * FROM files WHERE course_id = $1 AND deleted = false ORDER BY created_at ASC',
-            [id]
-        )
+        const { rows } = await run('SELECT * FROM files WHERE course_id = $1 AND deleted = false ORDER BY created_at ASC', [id])
 
         const filesById: Record<number, File> = {}
-        rows.forEach(file => {
+        rows.forEach((file) => {
             file.files = []
             filesById[file.id] = file
         })
 
         const topLevelFiles: File[] = []
-        rows.forEach(file => {
+        rows.forEach((file) => {
             if (file.parent) {
-                const parentFile = Object.values(filesById).find(f => f.name === file.parent)
+                const parentFile = Object.values(filesById).find((f) => f.name === file.parent)
                 if (parentFile) {
                     parentFile.files!.push(file)
                 } else {

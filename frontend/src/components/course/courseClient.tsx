@@ -15,14 +15,7 @@ type CourseClientProps = {
     fileContent: string[]
 }
 
-export default function CourseClient({
-    course,
-    id,
-    current,
-    courseId,
-    fileId,
-    fileContent
-}: CourseClientProps) {
+export default function CourseClient({ course, id, current, courseId, fileId, fileContent }: CourseClientProps) {
     const path = usePathname()
     const isStudy = path.includes('study') || path.includes('files')
     const study = course?.learningBased || isStudy
@@ -30,9 +23,11 @@ export default function CourseClient({
     return (
         <div className='w-full grid grid-cols-6 xl:grid-cols-8 gap-4 h-full max-h-full rounded-lg overflow-hidden'>
             {study && <Study courseCode={id} courseId={courseId} fileId={fileId} value={fileContent} />}
-            {!study && <div className={'w-full col-span-6 max-h-full overflow-hidden flex flex-col'}>
-                <Cards course={course} id={id} current={current} />
-            </div>}
+            {!study && (
+                <div className={'w-full col-span-6 max-h-full overflow-hidden flex flex-col'}>
+                    <Cards course={course} id={id} current={current} />
+                </div>
+            )}
             {!study && <Elements id={id} current={current} course={course} />}
         </div>
     )

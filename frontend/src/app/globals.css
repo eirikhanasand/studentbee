@@ -18,14 +18,14 @@
     --color-login-100: #b0b0b0;
     --color-login-50: #ededed;
 
-  /* Responsive breakpoints */
-    --breakpoint-2xs:   320px;
-    --breakpoint-xs:    480px;
-    --breakpoint-sm:    640px;
-    --breakpoint-md:    768px;
-    --breakpoint-lg:    1024px;
-    --breakpoint-xl:    1280px;
-    --breakpoint-2xl:   1400px;
+    /* Responsive breakpoints */
+    --breakpoint-2xs: 320px;
+    --breakpoint-xs: 480px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1400px;
 }
 
 @utility noscroll {
@@ -37,10 +37,12 @@
 }
 
 :root {
-    --w-sidebar:  13rem;
-    --h-navbar:   3.5rem;
+    --w-sidebar: 13rem;
+    --h-navbar: 3.5rem;
     --h-pageInfo: 5rem;
-    transition: background 0.4s, color 0.4s;
+    transition:
+        background 0.4s,
+        color 0.4s;
 }
 
 .dark {
@@ -82,7 +84,9 @@
 body {
     color: var(--foreground);
     font-family: Arial, Helvetica, sans-serif;
-    transition: background 0.4s, color 0.4s;
+    transition:
+        background 0.4s,
+        color 0.4s;
 }
 
 .link--corner-hover {
@@ -92,13 +96,13 @@ body {
 .link--corner-hover:after {
     content: ' ';
     position: absolute;
-    width: .8em;
-    height: .8em;
-    bottom: .4em;
-    right: .4em;
-    border-right: .2em solid transparent;
-    border-bottom: .2em solid transparent;
-    transition: .2s;
+    width: 0.8em;
+    height: 0.8em;
+    bottom: 0.4em;
+    right: 0.4em;
+    border-right: 0.2em solid transparent;
+    border-bottom: 0.2em solid transparent;
+    transition: 0.2s;
 }
 
 .link--corner-hover:hover::after {

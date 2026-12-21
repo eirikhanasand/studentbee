@@ -19,7 +19,7 @@ type ReplyProps = {
  */
 export default async function postComment(req: FastifyRequest, res: FastifyReply): Promise<void> {
     try {
-        const { cardId, content, parent } = req.body as ReplyProps ?? {}
+        const { cardId, content, parent } = (req.body as ReplyProps) ?? {}
 
         if (!req.user?.id || typeof cardId !== 'number' || !content) {
             return res.status(400).send({
@@ -27,7 +27,8 @@ export default async function postComment(req: FastifyRequest, res: FastifyReply
             })
         }
 
-        const result = await run(`
+        const result = await run(
+            `
             INSERT INTO comments (
                 card_id,
                 parent_id,
@@ -35,7 +36,9 @@ export default async function postComment(req: FastifyRequest, res: FastifyReply
                 content
             ) VALUES ($1, $2, $3, $4)
             RETURNING id;
-        `, [cardId, parent ?? null, req.user.id, content])
+        `,
+            [cardId, parent ?? null, req.user.id, content]
+        )
 
         return res.status(201).send({ id: result.rows[0].id })
     } catch (error) {

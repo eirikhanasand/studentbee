@@ -14,14 +14,17 @@ export default async function fileByCourseHandler(req: FastifyRequest, res: Fast
     }
 
     try {
-        const fileResponse = await run(`
+        const fileResponse = await run(
+            `
             SELECT *
             FROM files
             WHERE course_id = $1
               AND name = $2
               AND deleted = false
             LIMIT 1
-        `, [courseId, decodeURIComponent(name)])
+        `,
+            [courseId, decodeURIComponent(name)]
+        )
 
         if (!fileResponse.rowCount) {
             return res.status(404).send({ error: 'File not found' })

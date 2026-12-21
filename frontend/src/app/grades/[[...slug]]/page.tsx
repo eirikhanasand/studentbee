@@ -11,7 +11,7 @@ export default async function Grades({ params }: { params: Promise<{ slug: strin
     let error = null
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const data = await getGrades(course) as any
+    const data = (await getGrades(course)) as any
     if (typeof data === 'string' && course.length) {
         error = 'No grades found'
     }
@@ -56,9 +56,7 @@ export default async function Grades({ params }: { params: Promise<{ slug: strin
                 <div className='grow w-full min-h-0'>
                     {error && <p className='pt-8 text-center'>{error}</p>}
 
-                    {grades && selectedYear && years &&
-                        <ClientPage grades={grades} years={years} defaultYear={selectedYear} />
-                    }
+                    {grades && selectedYear && years && <ClientPage grades={grades} years={years} defaultYear={selectedYear} />}
                 </div>
             </div>
         </PageContainer>

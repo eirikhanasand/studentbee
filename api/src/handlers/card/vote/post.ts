@@ -18,7 +18,7 @@ type PostCardVoteProps = {
 
 export default async function postCardVote(req: FastifyRequest, res: FastifyReply): Promise<void> {
     try {
-        const { cardId, vote } = req.body as PostCardVoteProps ?? {}
+        const { cardId, vote } = (req.body as PostCardVoteProps) ?? {}
         if (!req.user?.id || typeof cardId !== 'number' || vote == null) {
             return res.status(400).send({ error: 'Missing required field (cardId, vote)' })
         }
@@ -28,19 +28,25 @@ export default async function postCardVote(req: FastifyRequest, res: FastifyRepl
             return res.status(404).send({ error: 'Card not found' })
         }
 
-        await run(`
+        await run(
+            `
             INSERT INTO card_votes (card_id, user_id, is_upvote, voted_at)
             VALUES ($1, $2, $3, NOW())
             ON CONFLICT (card_id, user_id)
             DO UPDATE SET is_upvote = $3, voted_at = NOW();
-        `, [cardId, req.user.id, vote])
+        `,
+            [cardId, req.user.id, vote]
+        )
 
-        const ratingResult = await run(`
+        const ratingResult = await run(
+            `
             SELECT
                 SUM(CASE WHEN is_upvote THEN 1 ELSE -1 END) AS rating
             FROM card_votes
             WHERE card_id = $1
-        `, [cardId])
+        `,
+            [cardId]
+        )
 
         const rating = ratingResult.rows[0].rating ?? 0
         return res.status(200).send({ cardId, rating })

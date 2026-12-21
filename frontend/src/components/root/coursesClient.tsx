@@ -12,7 +12,7 @@ export default function CourseListClient() {
     const path = usePathname()
 
     useEffect(() => {
-        (async() => {
+        ;(async () => {
             const response = await getCourses()
 
             if (response) {

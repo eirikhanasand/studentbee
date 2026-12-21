@@ -18,17 +18,20 @@ type PutFileProps = {
  */
 export default async function putFile(req: FastifyRequest, res: FastifyReply): Promise<void> {
     try {
-        const { id, content } = req.body as PutFileProps ?? {}
+        const { id, content } = (req.body as PutFileProps) ?? {}
         if (!id || !content) {
             return res.status(400).send({ error: 'Missing required field (id, content)' })
         }
 
-        const result = await run(`
+        const result = await run(
+            `
             UPDATE files
             SET content = $1
             WHERE id = $2
             RETURNING id;
-        `, [content, id])
+        `,
+            [content, id]
+        )
 
         if (result.rowCount === 0) {
             return res.status(404).send({ error: 'File not found' })

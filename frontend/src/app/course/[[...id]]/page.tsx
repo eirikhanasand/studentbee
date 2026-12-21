@@ -18,14 +18,12 @@ export default async function Course(props: { params: Promise<{ id?: string[] }>
     const IDasString = idArray[1] || '1'
     const current = Number(IDasString) - 1
     const courses = await getCourses()
-    if (!('error' in courses) && !courses.some(course => course.code === id.toUpperCase())) {
+    if (!('error' in courses) && !courses.some((course) => course.code === id.toUpperCase())) {
         notFound()
     }
 
     const course = await getCourseByCode(id)
-    const file = !('error' in course)
-        ? await getFile(course.id, idArray[2] || 'root')
-        : null
+    const file = !('error' in course) ? await getFile(course.id, idArray[2] || 'root') : null
 
     return (
         <div className='grid grid-cols-10 gap-2 w-full h-full max-h-full'>

@@ -17,7 +17,7 @@ type DeleteCommentProps = {
  */
 export default async function deleteComment(req: FastifyRequest, res: FastifyReply): Promise<void> {
     try {
-        const { commentId } = req.body as DeleteCommentProps ?? {}
+        const { commentId } = (req.body as DeleteCommentProps) ?? {}
         if (!req.user?.id || typeof commentId !== 'number') {
             return res.status(400).send({ error: 'Missing required field (commentId)' })
         }

@@ -16,12 +16,12 @@ async function apiRequest({ method, path, data, options = {} }: ApiRequestProps)
     const token = Cookies.get('access_token')?.value || ''
 
     const headers: Record<string, string> = {
-        Authorization: `Bearer ${token}`,
+        Authorization: `Bearer ${token}`
     }
 
     const defaultOptions: RequestInit = {
         method,
-        headers,
+        headers
     }
 
     if (data && (method === 'POST' || method === 'PUT' || method === 'PATCH' || method === 'DELETE')) {

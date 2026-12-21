@@ -4,11 +4,7 @@ type AlternativesProps = {
     selected: number[]
     setSelected: Dispatch<SetStateAction<number[]>>
     animateAnswer: string
-    checkAnswer: (
-        input: number[],
-        attempted: number[],
-        setAttempted: Dispatch<SetStateAction<number[]>>
-    ) => void
+    checkAnswer: (input: number[], attempted: number[], setAttempted: Dispatch<SetStateAction<number[]>>) => void
     attempted: number[]
     setAttempted: Dispatch<SetStateAction<number[]>>
     answers: number[]
@@ -33,7 +29,6 @@ export default function Alternatives({
     indexMapping,
     shuffledAlternatives
 }: AlternativesProps) {
-
     function getColor(index: number): string {
         const originalIndex = indexMapping[index]
         if (remainGreen.includes(originalIndex)) {
@@ -72,7 +67,7 @@ export default function Alternatives({
 
     return (
         <div className='w-full'>
-            {shuffledAlternatives.map((answer, index) =>
+            {shuffledAlternatives.map((answer, index) => (
                 <button
                     key={index}
                     onClick={() => {
@@ -81,22 +76,18 @@ export default function Alternatives({
                         setSelected(
                             answers.length > 1
                                 ? selected.includes(originalIndex)
-                                    ? selected.filter(alternative => alternative !== originalIndex)
+                                    ? selected.filter((alternative) => alternative !== originalIndex)
                                     : [...selected, originalIndex]
                                 : [originalIndex]
                         )
-                        setAttempted(prev => [...prev, originalIndex])
+                        setAttempted((prev) => [...prev, originalIndex])
                     }}
                     className={`${getColor(index)} cursor-pointer rounded-lg text-sm flex flex-rows-auto text-left p-2 mb-2 w-full`}
                 >
-                    <h1
-                        className='h-full pr-2 text-md grid place-items-center text-login-300'
-                    >
-                        {index + 1}
-                    </h1>
+                    <h1 className='h-full pr-2 text-md grid place-items-center text-login-300'>{index + 1}</h1>
                     {answer}
                 </button>
-            )}
+            ))}
         </div>
     )
 }

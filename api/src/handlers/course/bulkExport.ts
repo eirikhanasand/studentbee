@@ -79,9 +79,9 @@ export default async function bulkExport(_: FastifyRequest, res: FastifyReply): 
                 content: comment.content,
                 votes: {
                     up: Number(comment.upvotes),
-                    down: Number(comment.downvotes),
+                    down: Number(comment.downvotes)
                 },
-                rating: Number(comment.upvotes) - Number(comment.downvotes),
+                rating: Number(comment.upvotes) - Number(comment.downvotes)
             })
         }
 
@@ -97,10 +97,10 @@ export default async function bulkExport(_: FastifyRequest, res: FastifyReply): 
                 source: card.source,
                 votes: {
                     up: Number(card.upvotes),
-                    down: Number(card.downvotes),
+                    down: Number(card.downvotes)
                 },
                 rating: Number(card.upvotes) - Number(card.downvotes),
-                comments: commentsByCard.get(card.id) ?? [],
+                comments: commentsByCard.get(card.id) ?? []
             }
 
             if (!cardsByCourse.has(card.course_id)) {
@@ -110,13 +110,13 @@ export default async function bulkExport(_: FastifyRequest, res: FastifyReply): 
             cardsByCourse.get(card.course_id)!.push(exportedCard)
         }
 
-        const data = courses.map(course => ({
+        const data = courses.map((course) => ({
             id: course.id,
             code: course.code,
             name: course.name,
             notes: course.notes,
             learning_based: course.learning_based,
-            cards: cardsByCourse.get(course.id) ?? [],
+            cards: cardsByCourse.get(course.id) ?? []
         }))
 
         return res.status(200).send({ data })

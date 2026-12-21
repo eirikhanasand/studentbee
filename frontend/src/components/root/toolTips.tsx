@@ -14,7 +14,7 @@ export default function ToolTips() {
             }
 
             if (e.key === 'q' || e.key === 'Q') {
-                setDisplayTips(prevDisplayTips => !prevDisplayTips)
+                setDisplayTips((prevDisplayTips) => !prevDisplayTips)
                 setCookie('tooltips', 'false')
             }
 
@@ -92,7 +92,7 @@ export default function ToolTips() {
     )
 }
 
-function Tips({hotkey, info, extraHotKey}: {hotkey: string, info: string, extraHotKey?: string}) {
+function Tips({ hotkey, info, extraHotKey }: { hotkey: string; info: string; extraHotKey?: string }) {
     return (
         <div className='w-full p-2 flex flex-rows'>
             {extraHotKey && <h1 className='text-sm px-2 bg-login-400 rounded-md grid place-items-center mr-2'>{extraHotKey}</h1>}

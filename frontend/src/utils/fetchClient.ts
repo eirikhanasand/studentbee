@@ -27,9 +27,9 @@ export async function addCard(courseId: string, card: Card): Promise<void | stri
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
+                Authorization: `Bearer ${token}`
             },
-            body: JSON.stringify({ courseId, username, card }),
+            body: JSON.stringify({ courseId, username, card })
         })
 
         if (!response.ok) {
@@ -53,9 +53,9 @@ export async function sendText(courseId: string, text: string[]): Promise<void |
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
+                Authorization: `Bearer ${token}`
             },
-            body: JSON.stringify({ username, courseId, text }),
+            body: JSON.stringify({ username, courseId, text })
         })
 
         if (!response.ok) {
@@ -82,7 +82,7 @@ export async function sendMark({ courseId, learningBased }: MarkProps) {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({ courseId, learningBased })
     })
@@ -106,7 +106,7 @@ export async function sendFile({ courseId, name, parent }: SendFileProps) {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({
             courseId,
@@ -133,7 +133,7 @@ export async function updateFile({ id, content }: UpdateFileProps) {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({ id, content })
     })
@@ -156,7 +156,7 @@ export async function deleteFile(id: number) {
         method: 'DELETE',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            Authorization: `Bearer ${token}`
         }
     })
 
@@ -177,8 +177,8 @@ export async function getFile(courseId: number, name: string): Promise<Files | s
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
+                Authorization: `Bearer ${token}`
+            }
         })
 
         if (!response.ok) {
@@ -201,8 +201,8 @@ export async function getFiles(courseId: number): Promise<Files[] | string> {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`
-            },
+                Authorization: `Bearer ${token}`
+            }
         })
 
         if (!response.ok) {

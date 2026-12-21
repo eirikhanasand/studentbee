@@ -9,7 +9,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify'
  */
 export default async function putCourseLearningBased(req: FastifyRequest, res: FastifyReply): Promise<void> {
     try {
-        const { courseId, learningBased } = req.body as { courseId: string, learningBased: boolean }
+        const { courseId, learningBased } = req.body as { courseId: string; learningBased: boolean }
         if (!courseId) {
             return res.status(400).send({ error: 'Course ID is required.' })
         }
@@ -18,12 +18,15 @@ export default async function putCourseLearningBased(req: FastifyRequest, res: F
             return res.status(400).send({ error: 'learningBased is required.' })
         }
 
-        const result = await run(`
+        const result = await run(
+            `
             UPDATE courses
             SET learning_based = $1, updated_at = NOW()
             WHERE id = $2
             RETURNING id, learning_based;
-        `, [learningBased, courseId])
+        `,
+            [learningBased, courseId]
+        )
 
         if (result.rowCount === 0) {
             return res.status(404).send({ error: 'Course not found' })

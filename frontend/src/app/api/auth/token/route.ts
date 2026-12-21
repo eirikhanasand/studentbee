@@ -10,13 +10,13 @@ export async function GET(request: NextRequest) {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`
+            Authorization: `Bearer ${token}`
         },
-        body: JSON.stringify({}),
+        body: JSON.stringify({})
     })
 
     const data = await authToken({
-        req: request,
+        req: request
     })
 
     return data

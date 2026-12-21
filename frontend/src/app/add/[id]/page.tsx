@@ -11,9 +11,7 @@ export default function Add(props: { params: Promise<{ id: string }> }) {
     const id = params.id.toUpperCase()
 
     if (!id) {
-        return (
-            <Link href='/add/course'>Add course</Link>
-        )
+        return <Link href='/add/course'>Add course</Link>
     }
 
     return <AddCourse />
@@ -48,14 +46,15 @@ function AddCourse() {
 
     return (
         <div className='w-full h-full grid place-items-center'>
-            <div className='bg-login-100/10 backdrop-blur-md border border-login-100/20 rounded-2xl shadow-lg p-8 px-100
+            <div
+                className='bg-login-100/10 backdrop-blur-md border border-login-100/20 rounded-2xl shadow-lg p-8 px-100
                  w-full max-w-md text-center flex flex-col items-center gap-4'
             >
                 <h1 className='text-lg font-semibold'>Add course</h1>
                 <form onSubmit={handleSubmit} className='space-y-4 w-4/5'>
                     <input
                         value={formData.id}
-                        onChange={(e) => setFormData(prev => ({ ...prev, id: e.target.value.toUpperCase().slice(0, 10) }))}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, id: e.target.value.toUpperCase().slice(0, 10) }))}
                         type='text'
                         placeholder='Course ID (PROG1001)'
                         className='bg-login-100/10 rounded-lg overflow-hidden px-2 h-8 w-full outline-hidden caret-login'
@@ -64,7 +63,7 @@ function AddCourse() {
 
                     <input
                         value={formData.name}
-                        onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value.slice(0, 100) }))}
+                        onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value.slice(0, 100) }))}
                         type='text'
                         placeholder='Course Name (Grunnleggende programmering)'
                         className='bg-login-100/10 rounded-lg overflow-hidden px-2 h-8 w-full outline-hidden caret-login'

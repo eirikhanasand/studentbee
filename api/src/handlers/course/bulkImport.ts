@@ -39,7 +39,8 @@ export default async function bulkImport(req: FastifyRequest, res: FastifyReply)
 
                 const notes = typeof course.text === 'string' ? course.text : ''
 
-                const courseResult = await run(`
+                const courseResult = await run(
+                    `
                     INSERT INTO courses (code, name, notes, created_by, updated_by)
                     VALUES ($1, $2, $3, $4, $4)
                     ON CONFLICT (code)
@@ -49,42 +50,42 @@ export default async function bulkImport(req: FastifyRequest, res: FastifyReply)
                         updated_at = NOW(),
                         updated_by = $4
                     RETURNING id
-                `, [
-                    course.id.toUpperCase(),
-                    course.id.toUpperCase(),
-                    notes,
-                    userId,
-                ])
+                `,
+                    [course.id.toUpperCase(), course.id.toUpperCase(), notes, userId]
+                )
 
                 const courseId = courseResult.rows[0].id
                 let cardsInserted = 0
 
-                const rootFileUpdate = await run(`
+                const rootFileUpdate = await run(
+                    `
                     UPDATE files
                     SET content = $1, updated_by = $2, updated_at = NOW()
                     WHERE course_id = $3
                       AND name = 'root'
                       AND parent IS NULL
                     RETURNING id
-                `, [notes, userId, courseId])
+                `,
+                    [notes, userId, courseId]
+                )
 
                 if (rootFileUpdate.rowCount === 0) {
-                    await run(`
+                    await run(
+                        `
                         INSERT INTO files (name, content, course_id, created_by, updated_by)
                         VALUES ('root', $1, $2, $3, $3)
-                    `, [notes, courseId, userId])
+                    `,
+                        [notes, courseId, userId]
+                    )
                 }
 
                 for (const card of course.cards) {
-                    if (
-                        !card.question ||
-                        !Array.isArray(card.alternatives) ||
-                        !Array.isArray(card.correct)
-                    ) {
+                    if (!card.question || !Array.isArray(card.alternatives) || !Array.isArray(card.correct)) {
                         throw new Error('Invalid card structure')
                     }
 
-                    const cardResult = await run(`
+                    const cardResult = await run(
+                        `
                         INSERT INTO cards (
                         course_id,
                         question,
@@ -97,15 +98,9 @@ export default async function bulkImport(req: FastifyRequest, res: FastifyReply)
                         )
                         VALUES ($1, $2, $3, $4, $5, $6, $7, $7)
                         ON CONFLICT (question) DO NOTHING
-                    `, [
-                        courseId,
-                        card.question,
-                        card.alternatives,
-                        card.correct,
-                        card.theme ?? null,
-                        card.source ?? null,
-                        userId,
-                    ])
+                    `,
+                        [courseId, card.question, card.alternatives, card.correct, card.theme ?? null, card.source ?? null, userId]
+                    )
 
                     if (cardResult.rowCount === 1) {
                         cardsInserted++
@@ -115,14 +110,14 @@ export default async function bulkImport(req: FastifyRequest, res: FastifyReply)
                 results.push({
                     course: course.id,
                     imported: true,
-                    cardsInserted,
+                    cardsInserted
                 })
             } catch (courseError) {
                 results.push({
                     course: course.id ?? 'unknown',
                     imported: false,
                     cardsInserted: 0,
-                    error: (courseError as Error).message,
+                    error: (courseError as Error).message
                 })
             }
         }

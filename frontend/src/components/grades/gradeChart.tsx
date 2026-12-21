@@ -12,22 +12,27 @@ type GradesProps = {
 
 export default function GradeChart({ grades, years, selectedYear }: GradesProps) {
     const currentGrades = grades[selectedYear]
-    const totalCandidatesAlp = (currentGrades.A || 0) + (currentGrades.B || 0) + (currentGrades.C || 0) +
-        (currentGrades.D || 0) + (currentGrades.E || 0) + (currentGrades.F || 0)
+    const totalCandidatesAlp =
+        (currentGrades.A || 0) +
+        (currentGrades.B || 0) +
+        (currentGrades.C || 0) +
+        (currentGrades.D || 0) +
+        (currentGrades.E || 0) +
+        (currentGrades.F || 0)
     const totalCandidatesBin = (currentGrades.G || 0) + (currentGrades.H || 0)
 
     const sortedYears = [...years].reverse()
-    const failRatioData = sortedYears.map(year => {
+    const failRatioData = sortedYears.map((year) => {
         const g = grades[year]
         const totalAlp = (g.A || 0) + (g.B || 0) + (g.C || 0) + (g.D || 0) + (g.E || 0) + (g.F || 0)
         const totalBin = (g.G || 0) + (g.H || 0)
 
-        if (totalAlp > 0) return (g.F || 0) / totalAlp * 100
-        if (totalBin > 0) return (g.H || 0) / totalBin * 100
+        if (totalAlp > 0) return ((g.F || 0) / totalAlp) * 100
+        if (totalBin > 0) return ((g.H || 0) / totalBin) * 100
         return null
     })
 
-    const avgGradeData = sortedYears.map(year => {
+    const avgGradeData = sortedYears.map((year) => {
         const g = grades[year]
         const totalAlp = (g.A || 0) + (g.B || 0) + (g.C || 0) + (g.D || 0) + (g.E || 0) + (g.F || 0)
 
@@ -39,11 +44,13 @@ export default function GradeChart({ grades, years, selectedYear }: GradesProps)
     })
 
     return (
-        <div className='grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[1.5fr_1fr] gap-2 w-full
+        <div
+            className='grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[1.5fr_1fr] gap-2 w-full
             h-full overflow-y-auto lg:overflow-hidden p-1'
         >
             {/* Bar Chart Section */}
-            <div className='w-full bg-login-900 p-2 rounded-lg border border-login-800 lg:col-span-2 flex
+            <div
+                className='w-full bg-login-900 p-2 rounded-lg border border-login-800 lg:col-span-2 flex
                 flex-col min-h-35 lg:min-h-0 lg:h-full'
             >
                 <h3 className='text-login-100 text-[10px] font-semibold mb-1 text-center uppercase tracking-wider shrink-0'>
@@ -51,15 +58,9 @@ export default function GradeChart({ grades, years, selectedYear }: GradesProps)
                 </h3>
                 <div className='grow min-h-0 w-full'>
                     {totalCandidatesAlp > 0 ? (
-                        <BarChart
-                            data={getGradeData('alp', currentGrades)}
-                            total={totalCandidatesAlp}
-                        />
+                        <BarChart data={getGradeData('alp', currentGrades)} total={totalCandidatesAlp} />
                     ) : totalCandidatesBin > 0 ? (
-                        <BarChart
-                            data={getGradeData('bin', currentGrades)}
-                            total={totalCandidatesBin}
-                        />
+                        <BarChart data={getGradeData('bin', currentGrades)} total={totalCandidatesBin} />
                     ) : (
                         <div className='w-full h-full flex items-center justify-center text-login-200 text-xs'>No data for this year</div>
                     )}
@@ -124,18 +125,18 @@ function getGradeData(type: 'alp' | 'bin', currentGrades: GradeProp) {
             { label: 'C', value: currentGrades.C || 0, color: colors.C },
             { label: 'D', value: currentGrades.D || 0, color: colors.D },
             { label: 'E', value: currentGrades.E || 0, color: colors.E },
-            { label: 'F', value: currentGrades.F || 0, color: colors.F },
+            { label: 'F', value: currentGrades.F || 0, color: colors.F }
         ]
     }
 
     return [
         { label: 'Pass', value: currentGrades.G || 0, color: colors.G },
-        { label: 'Fail', value: currentGrades.H || 0, color: colors.H },
+        { label: 'Fail', value: currentGrades.H || 0, color: colors.H }
     ]
 }
 
-function BarChart({ data, total }: { data: { label: string, value: number, color: string }[], total: number }) {
-    const maxVal = Math.max(...data.map(d => d.value))
+function BarChart({ data, total }: { data: { label: string; value: number; color: string }[]; total: number }) {
+    const maxVal = Math.max(...data.map((d) => d.value))
 
     return (
         <div className='w-full h-full flex items-end justify-between gap-2 px-2'>
@@ -148,7 +149,8 @@ function BarChart({ data, total }: { data: { label: string, value: number, color
                         {/* Bar Container */}
                         <div className='w-full grow flex items-end justify-center relative'>
                             {/* Tooltip */}
-                            <div className='absolute bottom-full mb-2 opacity-0 group-hover:opacity-100 transition-opacity bg-login-800
+                            <div
+                                className='absolute bottom-full mb-2 opacity-0 group-hover:opacity-100 transition-opacity bg-login-800
                                 text-login-50 text-xs px-2 py-1 rounded pointer-events-none whitespace-nowrap border border-login-700 z-10'
                             >
                                 {d.value} ({Math.round(percentage)}%)
@@ -187,12 +189,12 @@ function LineChart({
     min,
     max
 }: {
-    data: (number | null)[],
-    labels: number[],
-    selectedYear: number,
-    color: string,
-    formatY: (val: number) => string,
-    min?: number,
+    data: (number | null)[]
+    labels: number[]
+    selectedYear: number
+    color: string
+    formatY: (val: number) => string
+    min?: number
     max?: number
 }) {
     const containerRef = useRef<HTMLDivElement>(null)
@@ -224,7 +226,7 @@ function LineChart({
     const { width, height } = dimensions
     const padding = { top: 20, right: 20, bottom: 30, left: 40 }
 
-    const validData = data.filter(d => d !== null) as number[]
+    const validData = data.filter((d) => d !== null) as number[]
     const dataMin = min !== undefined ? min : Math.min(...validData, 0)
     const dataMax = max !== undefined ? max : Math.max(...validData, 100)
     const range = dataMax - dataMin || 1
@@ -239,12 +241,14 @@ function LineChart({
         return height - padding.bottom - ((val - dataMin) / range) * (height - padding.top - padding.bottom)
     }
 
-    const points = data.map((val, i) => {
-        if (val === null) return null
-        return { x: getX(i), y: getY(val) }
-    }).filter((p): p is {x: number, y: number} => p !== null)
+    const points = data
+        .map((val, i) => {
+            if (val === null) return null
+            return { x: getX(i), y: getY(val) }
+        })
+        .filter((p): p is { x: number; y: number } => p !== null)
 
-    const getSmoothPath = (points: {x: number, y: number}[]) => {
+    const getSmoothPath = (points: { x: number; y: number }[]) => {
         if (points.length === 0) return ''
         if (points.length === 1) return `M ${points[0].x} ${points[0].y}`
 
@@ -271,22 +275,24 @@ function LineChart({
 
     return (
         <div ref={containerRef} className='w-full h-full min-h-[150px] relative'>
-            {(width > 0 && height > 0) && (
+            {width > 0 && height > 0 && (
                 <svg
                     viewBox={`0 0 ${width} ${height}`}
                     className='absolute inset-0 w-full h-full overflow-visible'
                     preserveAspectRatio='none'
                 >
                     {/* Grid Lines */}
-                    {[0, 0.25, 0.5, 0.75, 1].map(t => {
+                    {[0, 0.25, 0.5, 0.75, 1].map((t) => {
                         const val = dataMin + t * range
                         const y = getY(val)
                         return (
                             <g key={t}>
                                 <line
                                     x1={padding.left}
-                                    y1={y} x2={width - padding.right}
-                                    y2={y} stroke={'#2b2b2b'}
+                                    y1={y}
+                                    x2={width - padding.right}
+                                    y2={y}
+                                    stroke={'#2b2b2b'}
                                     strokeWidth='1'
                                     strokeDasharray='4 4'
                                 />
@@ -304,23 +310,18 @@ function LineChart({
                         return (
                             <text
                                 key={year}
-                                x={getX(i)} y={height - 5}
+                                x={getX(i)}
+                                y={height - 5}
                                 textAnchor='middle'
-                                className='text-[10px] fill-login-200 font-mono'>
+                                className='text-[10px] fill-login-200 font-mono'
+                            >
                                 {year}
                             </text>
                         )
                     })}
 
                     {/* The Line */}
-                    <path
-                        d={pathD}
-                        fill='none'
-                        stroke={color}
-                        strokeWidth='4'
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                    />
+                    <path d={pathD} fill='none' stroke={color} strokeWidth='4' strokeLinecap='round' strokeLinejoin='round' />
 
                     {/* Data Points */}
                     {data.map((val, i) => {

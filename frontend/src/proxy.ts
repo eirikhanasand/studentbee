@@ -28,11 +28,7 @@ export async function proxy(req: NextRequest) {
 }
 
 function pathIsAllowedWhileUnauthorized(path: string) {
-    if (
-        path.startsWith('/add') ||
-        path.startsWith('/edit') ||
-        path.startsWith('/profile')
-    ) {
+    if (path.startsWith('/add') || path.startsWith('/edit') || path.startsWith('/profile')) {
         return false
     }
 
@@ -46,7 +42,7 @@ async function tokenIsValid(token: string | undefined): Promise<boolean> {
 
     try {
         const userInfo = await fetch(appConfig.authentik.USERINFO_URL, {
-            headers: { Authorization: `Bearer ${token}` },
+            headers: { Authorization: `Bearer ${token}` }
         })
 
         if (!userInfo.ok) {
@@ -57,7 +53,7 @@ async function tokenIsValid(token: string | undefined): Promise<boolean> {
     } catch (error) {
         console.log(`API Error (proxy.ts): ${error}`, {
             message: (error as Error).message,
-            stack: (error as Error).stack,
+            stack: (error as Error).stack
         })
 
         return false

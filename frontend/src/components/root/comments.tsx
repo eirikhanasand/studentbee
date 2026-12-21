@@ -65,7 +65,7 @@ export default function Comments({ comments, courseId, cardId }: CommentsProps) 
     }
 
     async function handleDelete({ commentId }: { commentId: number }) {
-        const updatedComments = clientComments.filter(comment => comment.id !== commentId)
+        const updatedComments = clientComments.filter((comment) => comment.id !== commentId)
         setClientComments(updatedComments)
         try {
             const res = await deleteComment({ id: commentId })
@@ -78,7 +78,7 @@ export default function Comments({ comments, courseId, cardId }: CommentsProps) 
     }
 
     function vote({ commentId, vote }: VoteProps) {
-        (async () => {
+        ;(async () => {
             try {
                 const res = await postCommentVote({ commentId, vote })
                 if ('error' in res) {
@@ -97,19 +97,21 @@ export default function Comments({ comments, courseId, cardId }: CommentsProps) 
             <div className='w-full col-span-6 overflow-auto noscroll px-1'>
                 <h1 className='text-xl mb-2'>Comments ({comments.length})</h1>
                 <div className='w-full'>
-                    {clientComments.map(comment => <Comment
-                        key={comment.id}
-                        comment={comment}
-                        vote={vote}
-                        parent={parent}
-                        setParent={setParent}
-                        courseId={courseId}
-                        cardId={cardId}
-                        clientComments={clientComments}
-                        setClientComments={setClientComments}
-                        comments={clientComments}
-                        handleDelete={handleDelete}
-                    />)}
+                    {clientComments.map((comment) => (
+                        <Comment
+                            key={comment.id}
+                            comment={comment}
+                            vote={vote}
+                            parent={parent}
+                            setParent={setParent}
+                            courseId={courseId}
+                            cardId={cardId}
+                            clientComments={clientComments}
+                            setClientComments={setClientComments}
+                            comments={clientComments}
+                            handleDelete={handleDelete}
+                        />
+                    ))}
                 </div>
                 <Editor
                     placeholder='Write a comment...'
@@ -118,7 +120,7 @@ export default function Comments({ comments, courseId, cardId }: CommentsProps) 
                     value={content.split('\n')}
                     customSaveLogic={true}
                     hideSaveButton={true}
-                    save={() => { }}
+                    save={() => {}}
                     onChange={setContent}
                 />
                 <button className='h-8 bg-login-700 px-2 rounded-lg float-right cursor-pointer' onClick={sendComment}>

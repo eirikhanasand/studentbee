@@ -2,10 +2,7 @@ import { envLoad } from 'utilbee'
 
 envLoad({ path: ['.env', '../.env'] })
 
-const requiredEnvironmentVariables = [
-    'AUTHENTIK_URL',
-    'DB_PASSWORD',
-]
+const requiredEnvironmentVariables = ['AUTHENTIK_URL', 'DB_PASSWORD']
 
 const missingVariables = requiredEnvironmentVariables
     .filter((key) => !process.env[key])
@@ -16,9 +13,7 @@ if (missingVariables.length > 0) {
     throw new Error(`Missing essential environment variables:\n    ${missingVariables}`)
 }
 
-const env = Object.fromEntries(
-    requiredEnvironmentVariables.map((key) => [key, process.env[key]])
-)
+const env = Object.fromEntries(requiredEnvironmentVariables.map((key) => [key, process.env[key]]))
 
 const config = {
     DBH_API: 'https://dbh-data.dataporten-api.no/Tabeller/hentJSONTabellData',

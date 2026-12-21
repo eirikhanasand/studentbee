@@ -33,18 +33,21 @@ export default async function authMiddleware(req: FastifyRequest, res: FastifyRe
     userHandler({
         id: tokenResult.userInfo.sub,
         email: tokenResult.userInfo.email,
-        name: tokenResult.userInfo.name,
+        name: tokenResult.userInfo.name
     })
 }
 
 async function userHandler({ id, email, name }: UpdateUserProps) {
-    const result = await run(`
+    const result = await run(
+        `
         INSERT INTO USERS (user_id, email, name) 
         VALUES ($1, $2, $3)
         ON CONFLICT (user_id)
         DO UPDATE SET email = EXCLUDED.email, name = EXCLUDED.name
         RETURNING user_id
-    `, [id, email, name])
+    `,
+        [id, email, name]
+    )
 
     if (!result.rowCount) {
         console.error('Error when inserting updating user in authMiddleware')

@@ -7,31 +7,27 @@ export default async function gradeHandler(req: FastifyRequest, res: FastifyRepl
     const { course } = req.params as { course: string }
     const courseId = `${course.toUpperCase()}-1`
     const queryBody = {
-        'tabell_id': 308,
-        'api_versjon': 1,
-        'statuslinje': 'J',
-        'begrensning': '100',
-        'kodetekst': 'J',
-        'desimal_separator': '.',
-        'groupBy': ['Institusjonskode', 'Årstall', 'Emnekode', 'Karakter'],
-        'sortBy': ['Årstall', 'Karakter'],
-        'filter': [
+        tabell_id: 308,
+        api_versjon: 1,
+        statuslinje: 'J',
+        begrensning: '100',
+        kodetekst: 'J',
+        desimal_separator: '.',
+        groupBy: ['Institusjonskode', 'Årstall', 'Emnekode', 'Karakter'],
+        sortBy: ['Årstall', 'Karakter'],
+        filter: [
             {
-                'variabel': 'Emnekode',
-                'selection': {
-                    'filter': 'item',
-                    'values': [
-                        courseId
-                    ]
+                variabel: 'Emnekode',
+                selection: {
+                    filter: 'item',
+                    values: [courseId]
                 }
             },
             {
-                'variabel': 'Institusjonskode',
-                'selection': {
-                    'filter': 'item',
-                    'values': [
-                        '1150'
-                    ]
+                variabel: 'Institusjonskode',
+                selection: {
+                    filter: 'item',
+                    values: ['1150']
                 }
             }
         ]
@@ -41,7 +37,7 @@ export default async function gradeHandler(req: FastifyRequest, res: FastifyRepl
         const response = await fetch(DBH_API, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
+                'Content-Type': 'application/json'
             },
             body: JSON.stringify(queryBody)
         })

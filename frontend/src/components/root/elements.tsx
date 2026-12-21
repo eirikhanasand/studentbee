@@ -17,7 +17,8 @@ export default function Elements({ id, current, course }: ElementsProps) {
 
     if (!course) {
         return (
-            <div className='col-span-2 bg-login-100/10 backdrop-blur-md border border-login-100/20 rounded-2xl shadow-lg p-8 px-100
+            <div
+                className='col-span-2 bg-login-100/10 backdrop-blur-md border border-login-100/20 rounded-2xl shadow-lg p-8 px-100
                 w-full max-w-md text-center gap-6 grid place-items-center self-center'
             >
                 <h1 className='text-lg font-semibold'>Questions Unavailable</h1>
@@ -43,9 +44,7 @@ export default function Elements({ id, current, course }: ElementsProps) {
             return (
                 <div className='w-full h-full bg-login-900 rounded-2xl p-6 overflow-auto noscroll border border-login-800 shadow-sm'>
                     <h1 className='text-xl font-bold text-login-100 mb-4'>Info</h1>
-                    <div className='h-full w-full text-login-300 leading-relaxed'>
-                        {help}
-                    </div>
+                    <div className='h-full w-full text-login-300 leading-relaxed'>{help}</div>
                 </div>
             )
         }
@@ -92,12 +91,16 @@ function GetQuestions({ cards, current, id }: QuestionsProps) {
                             key={i}
                             className={`
                                 group relative w-full px-4 py-3 cursor-pointer rounded-xl flex items-center transition-all duration-200
-                                ${isActive ?
-                            'bg-login-800 border-l-4 border-l-login shadow-md' : 'bg-login-900/50 hover:bg-login-800/80 hover:pl-5'}
+                                ${
+                                    isActive
+                                        ? 'bg-login-800 border-l-4 border-l-login shadow-md'
+                                        : 'bg-login-900/50 hover:bg-login-800/80 hover:pl-5'
+                                }
                             `}
                         >
                             <div className='flex justify-between w-full items-center gap-4'>
-                                <span className={`text-sm text-left truncate flex-1
+                                <span
+                                    className={`text-sm text-left truncate flex-1
                                         ${isActive ? 'text-login-50 font-medium' : 'text-login-300 group-hover:text-login-100'}`}
                                 >
                                     {card.question}

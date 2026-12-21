@@ -7,17 +7,14 @@ type PutTimeProps = {
 
 export default async function putUserTime(req: FastifyRequest, res: FastifyReply) {
     try {
-        const { duration } = req.body as PutTimeProps ?? {}
+        const { duration } = (req.body as PutTimeProps) ?? {}
         if (typeof duration !== 'number' || duration <= 0 || duration > 2 * 60 * 1000) {
             return res.status(400).send({ error: 'Invalid duration provided' })
         }
 
         const userId = req.user!.id
 
-        const lastUpdateResult = await run(
-            'SELECT last_time_update FROM users WHERE user_id = $1',
-            [userId]
-        )
+        const lastUpdateResult = await run('SELECT last_time_update FROM users WHERE user_id = $1', [userId])
         if (lastUpdateResult.rowCount === 0) {
             return res.status(404).send({ error: 'User not found' })
         }
@@ -28,12 +25,15 @@ export default async function putUserTime(req: FastifyRequest, res: FastifyReply
             return res.status(429).send({ error: 'Time updates are limited to every 2 minutes' })
         }
 
-        const result = await run(`
+        const result = await run(
+            `
             UPDATE users
             SET time = time + $1, last_time_update = NOW(), updated_at = NOW()
             WHERE user_id = $2
             RETURNING user_id AS "userId"
-        `, [Math.floor(duration / 1000), userId])
+        `,
+            [Math.floor(duration / 1000), userId]
+        )
 
         if (result.rowCount === 0) {
             return res.status(404).send({ error: 'User not found' })

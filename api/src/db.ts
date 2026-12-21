@@ -1,15 +1,7 @@
 import pg from 'pg'
 import config from '#constants'
 
-const {
-    DB,
-    DB_USER,
-    DB_HOST,
-    DB_PASSWORD,
-    DB_PORT,
-    DB_MAX_CONN,
-    DB_TIMEOUT_MS
-} = config
+const { DB, DB_USER, DB_HOST, DB_PASSWORD, DB_PORT, DB_MAX_CONN, DB_TIMEOUT_MS } = config
 const { Pool } = pg
 const pool = new Pool({
     user: DB_USER || 'studentbee',

@@ -2,7 +2,7 @@ import type { FastifyReply, FastifyRequest } from 'fastify'
 import { runInTransaction } from '#db'
 
 export default async function putCourse(req: FastifyRequest, res: FastifyReply): Promise<void> {
-    const { id } = req.params as { id: string } ?? {}
+    const { id } = (req.params as { id: string }) ?? {}
     type Card = {
         question: string
         alternatives: string[]
@@ -11,10 +11,9 @@ export default async function putCourse(req: FastifyRequest, res: FastifyReply):
         source?: string | null
         help?: string | null
     }
-    const { cards, notes } = req.body as { cards: Card[]; notes: string } ?? {}
+    const { cards, notes } = (req.body as { cards: Card[]; notes: string }) ?? {}
 
     try {
-
         if (!id || !req.user?.id) {
             return res.status(400).send({ error: 'Course ID is required.' })
         }
@@ -90,16 +89,7 @@ export default async function putCourse(req: FastifyRequest, res: FastifyReply):
                             updated_by
                         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8);
                         `,
-                        [
-                            id,
-                            question,
-                            alternatives,
-                            answers,
-                            theme ?? null,
-                            source ?? null,
-                            help ?? null,
-                            req.user?.id,
-                        ]
+                        [id, question, alternatives, answers, theme ?? null, source ?? null, help ?? null, req.user?.id]
                     )
                 }
             }

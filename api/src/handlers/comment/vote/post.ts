@@ -18,7 +18,7 @@ type PostCommentVoteProps = {
 
 export default async function postCommentVote(req: FastifyRequest, res: FastifyReply): Promise<void> {
     try {
-        const { commentId, vote } = req.body as PostCommentVoteProps ?? {}
+        const { commentId, vote } = (req.body as PostCommentVoteProps) ?? {}
         if (!req.user?.id || typeof commentId !== 'number' || vote == null) {
             return res.status(400).send({ error: 'Missing required field (commentId, vote)' })
         }
@@ -28,19 +28,25 @@ export default async function postCommentVote(req: FastifyRequest, res: FastifyR
             return res.status(404).send({ error: 'Comment not found' })
         }
 
-        await run(`
+        await run(
+            `
             INSERT INTO comment_votes (comment_id, user_id, is_upvote, voted_at)
             VALUES ($1, $2, $3, NOW())
             ON CONFLICT (comment_id, user_id)
             DO UPDATE SET is_upvote = $3, voted_at = NOW();
-        `, [commentId, req.user.id, vote])
+        `,
+            [commentId, req.user.id, vote]
+        )
 
-        const ratingResult = await run(`
+        const ratingResult = await run(
+            `
             SELECT
                 SUM(CASE WHEN is_upvote THEN 1 ELSE -1 END) AS rating
             FROM comment_votes
             WHERE comment_id = $1
-        `, [commentId])
+        `,
+            [commentId]
+        )
 
         const rating = ratingResult.rows[0].rating ?? 0
         return res.status(200).send({ commentId, rating })

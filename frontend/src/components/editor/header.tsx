@@ -100,13 +100,7 @@ export default function Header({
                     Hide Notes
                 </button>
                 <>
-                    <input
-                        type='file'
-                        accept='.pdf'
-                        ref={fileInputRef}
-                        style={{ display: 'none' }}
-                        onChange={upload}
-                    />
+                    <input type='file' accept='.pdf' ref={fileInputRef} style={{ display: 'none' }} onChange={upload} />
                     <button
                         className='flex items-center gap-2 text-login-300 hover:text-white
                             px-3 py-2 rounded-lg hover:bg-login-800 transition-colors'
@@ -134,8 +128,11 @@ export default function Header({
                 </button>
                 <button
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors ml-2
-                        ${publishDisabled ? 'bg-login-700/40 text-login-300 cursor-not-allowed opacity-60' :
-            'bg-login hover:bg-login/80 text-white'}`}
+                        ${
+                            publishDisabled
+                                ? 'bg-login-700/40 text-login-300 cursor-not-allowed opacity-60'
+                                : 'bg-login hover:bg-login/80 text-white'
+                        }`}
                     onClick={handlePublish}
                     disabled={publishDisabled}
                     aria-disabled={publishDisabled}

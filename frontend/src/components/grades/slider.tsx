@@ -8,7 +8,7 @@ type SliderProps = {
     setSelectedYear: (year: number) => void
 }
 
-export default function Slider({ years, selectedYear, setSelectedYear }: SliderProps){
+export default function Slider({ years, selectedYear, setSelectedYear }: SliderProps) {
     const positions = years
     const [currentValue, setCurrentValue] = useState<number>(selectedYear ?? Math.min(...positions))
 
@@ -21,9 +21,7 @@ export default function Slider({ years, selectedYear, setSelectedYear }: SliderP
     function handleChange(event: ChangeEvent<HTMLInputElement>) {
         const inputValue = Number(event.target.value)
 
-        const closestValue = positions.reduce((prev, curr) =>
-            Math.abs(curr - inputValue) < Math.abs(prev - inputValue) ? curr : prev
-        )
+        const closestValue = positions.reduce((prev, curr) => (Math.abs(curr - inputValue) < Math.abs(prev - inputValue) ? curr : prev))
 
         setCurrentValue(closestValue)
 

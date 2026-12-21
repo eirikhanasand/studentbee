@@ -9,7 +9,7 @@ export async function getCourse(location: 'server' | 'client', id: string, token
         const url = location === 'server' ? config.url.API : config.url.BROWSER_API
         const response = await fetch(`${url}/course/${id}`, {
             headers: {
-                'Authorization': `Bearer ${token}`
+                Authorization: `Bearer ${token}`
             },
             cache: 'no-store'
         })

@@ -39,7 +39,6 @@ type MarkdownProps = {
     className?: string
 }
 
-
 export default function Editor({
     courseId,
     value,
@@ -115,20 +114,22 @@ export default function Editor({
         setMarkdown(value.join('\n'))
     }, [value])
 
-    return <EditorWithoutLogic
-        className={className}
-        placeholder={placeholder}
-        markdown={markdown}
-        handleMarkdownChange={handleMarkdownChange}
-        handleSave={handleSave}
-        displayEditor={displayEditor}
-        handleDisplayEditor={handleDisplayEditor}
-        hideSaveButton={hideSaveButton}
-        hideSave={hideSave}
-        textareaRef={textareaRef}
-        edited={edited}
-        placeholderClassName={placeholderClassName}
-    />
+    return (
+        <EditorWithoutLogic
+            className={className}
+            placeholder={placeholder}
+            markdown={markdown}
+            handleMarkdownChange={handleMarkdownChange}
+            handleSave={handleSave}
+            displayEditor={displayEditor}
+            handleDisplayEditor={handleDisplayEditor}
+            hideSaveButton={hideSaveButton}
+            hideSave={hideSave}
+            textareaRef={textareaRef}
+            edited={edited}
+            placeholderClassName={placeholderClassName}
+        />
+    )
 }
 
 export function EditorWithoutLogic({
@@ -146,49 +147,40 @@ export function EditorWithoutLogic({
     placeholderClassName
 }: EditorWithoutLogicProps) {
     return (
-        <div
-            className={`${className}`}
-            onClick={() => textareaRef?.current?.focus()}
-        >
+        <div className={`${className}`} onClick={() => textareaRef?.current?.focus()}>
             <div className=''>
-                {displayEditor && <div className='grid grid-cols-2'>
-                    <h1 className='text-lg text-login-300'>Markdown</h1>
-                    <h1 className='text-lg pl-2 text-login-300'>Preview</h1>
-                </div>}
+                {displayEditor && (
+                    <div className='grid grid-cols-2'>
+                        <h1 className='text-lg text-login-300'>Markdown</h1>
+                        <h1 className='text-lg pl-2 text-login-300'>Preview</h1>
+                    </div>
+                )}
                 <div className={`markdown-editor space-x-2 h-full ${displayEditor && 'grid grid-cols-2'}`}>
-                    {(displayEditor || !markdown.length) && <textarea
-                        className={`w-full h-full rounded-sm text-white bg-transparent focus:outline-hidden resize-none overflow-hidden
+                    {(displayEditor || !markdown.length) && (
+                        <textarea
+                            className={`w-full h-full rounded-sm text-white bg-transparent focus:outline-hidden resize-none overflow-hidden
                             outline-hidden caret-login ${placeholderClassName}`}
-                        value={markdown}
-                        onChange={handleMarkdownChange}
-                        placeholder={placeholder || 'Write your markdown here...'}
-                        ref={textareaRef}
-                    />}
-                    <Markdown
-                        displayEditor={displayEditor}
-                        handleDisplayEditor={handleDisplayEditor}
-                        markdown={markdown}
-                    />
+                            value={markdown}
+                            onChange={handleMarkdownChange}
+                            placeholder={placeholder || 'Write your markdown here...'}
+                            ref={textareaRef}
+                        />
+                    )}
+                    <Markdown displayEditor={displayEditor} handleDisplayEditor={handleDisplayEditor} markdown={markdown} />
                 </div>
             </div>
-            {edited && !hideSave && !hideSaveButton && <div className='mt-2'>
-                <button
-                    className='text-md bg-login px-8 rounded-lg h-8 cursor-pointer'
-                    onClick={handleSave}
-                >
-                    Save
-                </button>
-            </div>}
+            {edited && !hideSave && !hideSaveButton && (
+                <div className='mt-2'>
+                    <button className='text-md bg-login px-8 rounded-lg h-8 cursor-pointer' onClick={handleSave}>
+                        Save
+                    </button>
+                </div>
+            )}
         </div>
     )
 }
 
-export function Markdown({
-    displayEditor,
-    handleDisplayEditor,
-    markdown,
-    className
-}: MarkdownProps) {
+export function Markdown({ displayEditor, handleDisplayEditor, markdown, className }: MarkdownProps) {
     return (
         <div
             className={`${displayEditor && 'pl-2 border-l-2 border-login'} text-foreground h-full wrap-break-word ${className}`}

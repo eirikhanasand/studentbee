@@ -7,18 +7,21 @@ type PutScoreProps = {
 
 export default async function putUserScore(req: FastifyRequest, res: FastifyReply) {
     try {
-        const { score } = req.body as PutScoreProps ?? {}
+        const { score } = (req.body as PutScoreProps) ?? {}
         if (typeof score !== 'number' || !Number.isInteger(score) || score < 0) {
             return res.status(400).send({ error: 'Invalid score provided' })
         }
 
         const userId = req.user!.id
-        const result = await run(`
+        const result = await run(
+            `
             UPDATE users
             SET score = score + $1, updated_at = NOW()
             WHERE user_id = $2
             RETURNING user_id AS "userId"
-        `, [score, userId])
+        `,
+            [score, userId]
+        )
 
         if (result.rowCount === 0) {
             return res.status(404).send({ error: 'User not found' })

@@ -1,7 +1,7 @@
 'use client'
 
 import { Search } from 'lucide-react'
-import {useRouter} from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 export default function Input({ course }: { course: string }) {

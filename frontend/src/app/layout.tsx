@@ -8,7 +8,7 @@ import TimeTracker from '@components/root/timeTracker'
 
 export const metadata = {
     title: 'Exam',
-    description: 'Practice for your exams with multiple-choice questions.',
+    description: 'Practice for your exams with multiple-choice questions.'
 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -21,9 +21,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <nav className='fixed top-0 row-span-1 w-full h-(--h-navbar) z-100'>
                     <Topbar />
                 </nav>
-                <main className='row-start-2 p-2 row-span-full w-full rounded-lg h-full'>
-                    {children}
-                </main>
+                <main className='row-start-2 p-2 row-span-full w-full rounded-lg h-full'>{children}</main>
                 <Toaster />
                 <TimeTracker />
             </body>

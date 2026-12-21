@@ -18,7 +18,7 @@ type DeleteCourseProps = {
     handleDelete: () => void
 }
 
-export default function PageClient({ course, id }: { course: Course, id: string }) {
+export default function PageClient({ course, id }: { course: Course; id: string }) {
     const [code, setCode] = useState(course.code)
     const [editing, setEditing] = useState<Course>({ ...course })
     const [savedCourse, setSavedCourse] = useState<Course>({ ...course })
@@ -51,7 +51,7 @@ export default function PageClient({ course, id }: { course: Course, id: string 
     const isSaveDisabled = JSON.stringify(editing) === JSON.stringify(savedCourse)
 
     useEffect(() => {
-        (async () => {
+        ;(async () => {
             const token = getCookie('access_token') || ''
             const newCourse = await getCourse('client', id, token)
 
@@ -129,11 +129,15 @@ export default function PageClient({ course, id }: { course: Course, id: string 
         }
 
         setAlternativeIndex(0)
-        setEditing(prev => ({
-            ...prev, cards: [...prev.cards, {
-                ...card,
-                alternatives: card.alternatives.filter((alternative) => alternative.length)
-            }]
+        setEditing((prev) => ({
+            ...prev,
+            cards: [
+                ...prev.cards,
+                {
+                    ...card,
+                    alternatives: card.alternatives.filter((alternative) => alternative.length)
+                }
+            ]
         }))
         setCard({ ...emptyCard, source: card.source })
     }
@@ -206,7 +210,8 @@ export default function PageClient({ course, id }: { course: Course, id: string 
 
                 {!onlyNotes && (
                     <>
-                        <div className={`${showText ? 'col-span-5' : 'col-span-8'}
+                        <div
+                            className={`${showText ? 'col-span-5' : 'col-span-8'}
                             bg-login-900 rounded-lg p-4 flex flex-col h-full overflow-hidden`}
                         >
                             <h1 className='text-sm text-login-300 mb-4 uppercase tracking-wider font-semibold'>Card Editor</h1>
@@ -224,53 +229,58 @@ export default function PageClient({ course, id }: { course: Course, id: string 
                         </div>
 
                         <div className='col-span-2 h-full overflow-hidden'>
-                            <Cards
-                                card={card}
-                                cards={editing.cards}
-                                setEditing={setEditing}
-                                handleClick={handleClick}
-                            />
+                            <Cards card={card} cards={editing.cards} setEditing={setEditing} handleClick={handleClick} />
                         </div>
                     </>
                 )}
             </div>
 
-            {(error || message) && <div
-                onClick={() => setError('')}
-                className={`
+            {(error || message) && (
+                <div
+                    onClick={() => setError('')}
+                    className={`
                     absolute ${message && 'bottom-5 right-5'}
                     ${error && 'bg-login-700/50 grid top-0 left-0 place-items-center w-full h-full z-50'}
-                `}>
-                {error ? <div className={`
+                `}
+                >
+                    {error ? (
+                        <div
+                            className={`
                         w-md grid place-items-center bg-login-900 outline
                         outline-login-700 shadow-2xl
                         rounded-lg h-30 relative'
-                    `}>
-                    <div
-                        onClick={(e) => { e.preventDefault(); setError('') }}
-                        className={`
+                    `}
+                        >
+                            <div
+                                onClick={(e) => {
+                                    e.preventDefault()
+                                    setError('')
+                                }}
+                                className={`
                             absolute top-2 right-2 rounded-lg
                             hover:bg-login-800 w-8 h-8 grid
                             place-items-center cursor-pointer
-                        `}>
-                        <X className='w-4 h-4' />
-                    </div>
-                    <h1 className='font-semibold text-red-400'>Failed to {displayDelete ? 'delete' : 'update'} course</h1>
-                    <h1 className='text-login-200'>Details: {typeof error === 'string' ? error : JSON.stringify(error)}</h1>
-                </div> : <div className={`
+                        `}
+                            >
+                                <X className='w-4 h-4' />
+                            </div>
+                            <h1 className='font-semibold text-red-400'>Failed to {displayDelete ? 'delete' : 'update'} course</h1>
+                            <h1 className='text-login-200'>Details: {typeof error === 'string' ? error : JSON.stringify(error)}</h1>
+                        </div>
+                    ) : (
+                        <div
+                            className={`
                     w-xs grid place-items-center bg-green-500/20 outline
                     outline-green-500/30 backdrop-blur-md shadow-lg
                     rounded-lg h-10 relative'
-                `}>
-                    <h1 className='font-semibold text-green-400'>{message}</h1>
-                </div>}
-            </div>}
-            <DeleteCourse
-                display={displayDelete}
-                setDisplay={setDisplayDelete}
-                course={course}
-                handleDelete={handleDelete}
-            />
+                `}
+                        >
+                            <h1 className='font-semibold text-green-400'>{message}</h1>
+                        </div>
+                    )}
+                </div>
+            )}
+            <DeleteCourse display={displayDelete} setDisplay={setDisplayDelete} course={course} handleDelete={handleDelete} />
         </div>
     )
 }
@@ -294,19 +304,26 @@ function DeleteCourse({ display, setDisplay, course, handleDelete }: DeleteCours
             className={`
                 absolute bg-login-900/80 grid top-0 left-0 place-items-center
                 w-full h-full z-50 backdrop-blur-sm
-            `}>
-            <div className={`
+            `}
+        >
+            <div
+                className={`
                     w-md grid place-items-center bg-login-900 outline
                     outline-login-700 shadow-2xl
                     rounded-lg p-6 relative gap-4
-                `}>
+                `}
+            >
                 <div
-                    onClick={(e) => { e.preventDefault(); setDisplay(false) }}
+                    onClick={(e) => {
+                        e.preventDefault()
+                        setDisplay(false)
+                    }}
                     className={`
                         absolute top-2 right-2 rounded-lg
                         hover:bg-login-800 w-8 h-8 grid
                         place-items-center cursor-pointer
-                    `}>
+                    `}
+                >
                     <X className='w-4 h-4 text-login-300' />
                 </div>
                 <h1 className='font-bold text-xl text-white'>Delete course {course.code}</h1>
@@ -314,8 +331,12 @@ function DeleteCourse({ display, setDisplay, course, handleDelete }: DeleteCours
                     Are you sure you want to delete course {course.code}, including all related cards and comments?
                 </p>
                 <div className='w-full rounded-lg gap-3 grid grid-cols-3 items-center mt-2'>
-                    <button className={buttonStyle} onClick={() => setDisplay(false)}>Cancel</button>
-                    <button className={buttonStyleRed} onClick={handleDelete}>Delete</button>
+                    <button className={buttonStyle} onClick={() => setDisplay(false)}>
+                        Cancel
+                    </button>
+                    <button className={buttonStyleRed} onClick={handleDelete}>
+                        Delete
+                    </button>
                 </div>
             </div>
         </div>

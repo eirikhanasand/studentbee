@@ -11,7 +11,8 @@ type AlternativeProps = {
 export default function Alternative({ card, setCard, alternativeIndex, setAlternativeIndex }: AlternativeProps) {
     const inputRef = useRef<HTMLTextAreaElement | null>(null)
     const [draft, setDraft] = useState('')
-    const isNewPlaceholder = alternativeIndex >= card.alternatives.length ||
+    const isNewPlaceholder =
+        alternativeIndex >= card.alternatives.length ||
         (alternativeIndex === card.alternatives.length - 1 && card.alternatives[alternativeIndex] === '')
 
     // Updates the alternative in the course object
@@ -95,7 +96,7 @@ export default function Alternative({ card, setCard, alternativeIndex, setAltern
                 <span className='text-login-400 w-6 text-center'>{alternativeIndex + 1}</span>
                 <textarea
                     ref={inputRef}
-                    value={isNewPlaceholder ? draft : (card.alternatives[alternativeIndex] || '')}
+                    value={isNewPlaceholder ? draft : card.alternatives[alternativeIndex] || ''}
                     onChange={(event) => handleInput(event.target.value)}
                     placeholder={`Enter alternative ${alternativeIndex + 1}...`}
                     className='flex-1 min-h-10 bg-transparent text-white placeholder-login-500

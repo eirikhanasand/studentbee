@@ -45,7 +45,7 @@ export default function StudyOrTest({ courses }: CoursesListProps) {
 
     useEffect(() => {
         setStudy(path.includes('study') || path.includes('files'))
-        const amountOfCards = courses.find(course => course.code === courseCode)?.cardCount || 0
+        const amountOfCards = courses.find((course) => course.code === courseCode)?.cardCount || 0
         setCardCount(amountOfCards)
     }, [courseCode, courses, path])
 
@@ -57,7 +57,7 @@ export default function StudyOrTest({ courses }: CoursesListProps) {
     )
 }
 
-function Files({ courseId, studyable }: { courseId: number | null, studyable: boolean }) {
+function Files({ courseId, studyable }: { courseId: number | null; studyable: boolean }) {
     const [files, setFiles] = useState<Files[]>([])
     const inputRef = useRef<HTMLInputElement | null>(null)
     const path = usePathname()
@@ -97,11 +97,7 @@ function Files({ courseId, studyable }: { courseId: number | null, studyable: bo
     useEffect(() => {
         function handleKeyDown(e: KeyboardEvent) {
             const activeElement = document.activeElement
-            if (
-                (activeElement?.tagName === 'INPUT'
-                    || activeElement?.tagName === 'TEXTAREA')
-                && e.key === 'Enter'
-            ) {
+            if ((activeElement?.tagName === 'INPUT' || activeElement?.tagName === 'TEXTAREA') && e.key === 'Enter') {
                 createFile()
             }
         }
@@ -132,9 +128,16 @@ function Files({ courseId, studyable }: { courseId: number | null, studyable: bo
     )
 }
 
-function FileListHeader({ course, studyable, displayInputField, setDisplayInputField, input, setInput, inputRef, createFile }:
-    FileListHeaderProps)
-{
+function FileListHeader({
+    course,
+    studyable,
+    displayInputField,
+    setDisplayInputField,
+    input,
+    setInput,
+    inputRef,
+    createFile
+}: FileListHeaderProps) {
     return (
         <div className='flex flex-col gap-2 border-b border-login-800/50 pb-4'>
             {studyable && <Button text='/ test' href={`/course/${course}`} />}
@@ -149,25 +152,26 @@ function FileListHeader({ course, studyable, displayInputField, setDisplayInputF
                     <span className='text-lg leading-none pb-0.5'>+</span>
                 </button>
             </div>
-            {displayInputField === 'root' &&
-            <div className='flex items-center gap-2 mt-2 bg-login-950/50 p-2 rounded-lg border border-login-800/50 animation-fade-in'>
-                <input
-                    ref={inputRef}
-                    className='bg-transparent flex-1 border-b border-login-700 text-login-200 text-sm
+            {displayInputField === 'root' && (
+                <div className='flex items-center gap-2 mt-2 bg-login-950/50 p-2 rounded-lg border border-login-800/50 animation-fade-in'>
+                    <input
+                        ref={inputRef}
+                        className='bg-transparent flex-1 border-b border-login-700 text-login-200 text-sm
                         px-1 py-0.5 outline-hidden focus:border-login-400 placeholder-login-700'
-                    maxLength={20}
-                    type='text'
-                    placeholder='New file name...'
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                />
-                <button
-                    className='text-xs font-bold text-login-950 bg-login-400 px-2 py-1 rounded-md hover:bg-login-300 transition-colors'
-                    onClick={createFile}
-                >
-                    Add
-                </button>
-            </div>}
+                        maxLength={20}
+                        type='text'
+                        placeholder='New file name...'
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                    />
+                    <button
+                        className='text-xs font-bold text-login-950 bg-login-400 px-2 py-1 rounded-md hover:bg-login-300 transition-colors'
+                        onClick={createFile}
+                    >
+                        Add
+                    </button>
+                </div>
+            )}
         </div>
     )
 }
@@ -177,8 +181,7 @@ function Button({ text, href, target, className }: ButtonProps & { className?: s
         <Link
             href={href}
             className={`block text-md font-medium text-login-300 hover:text-login-100 px-2 py-1.5
-                rounded-lg hover:bg-login-800/50 transition-colors ${className || ''}`
-            }
+                rounded-lg hover:bg-login-800/50 transition-colors ${className || ''}`}
             target={target}
         >
             {text}
@@ -196,17 +199,19 @@ function FileList({ files, path, courseId, inputRef }: FileListProps) {
 
     return (
         <div className='grid w-full'>
-            {files.map(file => <File
-                key={file.name}
-                file={file}
-                path={path}
-                courseId={courseId}
-                input={input}
-                setInput={setInput}
-                inputRef={inputRef}
-                displayInputField={displayInputField}
-                setDisplayInputField={setDisplayInputField}
-            />)}
+            {files.map((file) => (
+                <File
+                    key={file.name}
+                    file={file}
+                    path={path}
+                    courseId={courseId}
+                    input={input}
+                    setInput={setInput}
+                    inputRef={inputRef}
+                    displayInputField={displayInputField}
+                    setDisplayInputField={setDisplayInputField}
+                />
+            ))}
         </div>
     )
 }
@@ -269,39 +274,43 @@ function File({ file, className, path, courseId, input, setInput, inputRef, disp
                 </div>
             </div>
             <div className='border-l border-login-800 ml-3 pl-1'>
-                {file.files.map((file) => <File
-                    className='flex flex-col'
-                    key={file.name}
-                    file={file}
-                    path={path}
-                    courseId={courseId}
-                    input={input}
-                    setInput={setInput}
-                    inputRef={inputRef}
-                    displayInputField={displayInputField}
-                    setDisplayInputField={setDisplayInputField}
-                />)}
-                {displayInputField === file.name &&
-                <div className='flex items-center gap-2 mt-1 mb-2 ml-2 bg-login-950/50 p-1.5 rounded-lg border
-                    border-login-800/50 animation-fade-in'
-                >
-                    <input
-                        ref={inputRef}
-                        className='bg-transparent flex-1 border-b border-login-700 text-login-200 text-sm px-1
-                            outline-hidden focus:border-login-400 placeholder-login-700'
-                        maxLength={20}
-                        type='text'
-                        placeholder='Subfile name...'
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
+                {file.files.map((file) => (
+                    <File
+                        className='flex flex-col'
+                        key={file.name}
+                        file={file}
+                        path={path}
+                        courseId={courseId}
+                        input={input}
+                        setInput={setInput}
+                        inputRef={inputRef}
+                        displayInputField={displayInputField}
+                        setDisplayInputField={setDisplayInputField}
                     />
-                    <button
-                        className='text-xs font-bold text-login-950 bg-login-400 px-1.5 py-0.5 rounded hover:bg-login-300 transition-colors'
-                        onClick={addFile}
+                ))}
+                {displayInputField === file.name && (
+                    <div
+                        className='flex items-center gap-2 mt-1 mb-2 ml-2 bg-login-950/50 p-1.5 rounded-lg border
+                    border-login-800/50 animation-fade-in'
                     >
-                        Add
-                    </button>
-                </div>}
+                        <input
+                            ref={inputRef}
+                            className='bg-transparent flex-1 border-b border-login-700 text-login-200 text-sm px-1
+                            outline-hidden focus:border-login-400 placeholder-login-700'
+                            maxLength={20}
+                            type='text'
+                            placeholder='Subfile name...'
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                        />
+                        <button
+                            className='text-xs font-bold text-login-950 bg-login-400 px-1.5 py-0.5 rounded hover:bg-login-300 transition-colors'
+                            onClick={addFile}
+                        >
+                            Add
+                        </button>
+                    </div>
+                )}
             </div>
         </div>
     )

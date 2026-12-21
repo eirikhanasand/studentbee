@@ -17,18 +17,10 @@ export default async function Topbar() {
             logoutPath={config.authPath.logout}
             innerClassName='p-1!'
         >
-            <NavItem href='/course'>
-                Home
-            </NavItem>
-            <NavItem href='/scoreboard'>
-                Scoreboard
-            </NavItem>
-            <NavItem href='/grades'>
-                Exam statistics
-            </NavItem>
-            <NavItem href='/profile'>
-                Profile
-            </NavItem>
+            <NavItem href='/course'>Home</NavItem>
+            <NavItem href='/scoreboard'>Scoreboard</NavItem>
+            <NavItem href='/grades'>Exam statistics</NavItem>
+            <NavItem href='/profile'>Profile</NavItem>
             <NavItem href='https://login.no' external>
                 Login.no
             </NavItem>

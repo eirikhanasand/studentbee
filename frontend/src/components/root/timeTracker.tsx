@@ -65,9 +65,12 @@ export default function TimeTracker() {
             if (inactivityTimeoutRef.current) {
                 clearTimeout(inactivityTimeoutRef.current)
             }
-            inactivityTimeoutRef.current = setTimeout(() => {
-                stopInterval()
-            }, 2 * 60 * 1000)
+            inactivityTimeoutRef.current = setTimeout(
+                () => {
+                    stopInterval()
+                },
+                2 * 60 * 1000
+            )
         } else {
             stopInterval()
             if (inactivityTimeoutRef.current) {
