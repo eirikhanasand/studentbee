@@ -1,34 +1,17 @@
 import Script from 'next/script'
 import { ChangeEvent, Dispatch, SetStateAction, useRef } from 'react'
-import { FileUp, Eraser, EyeOff, Save, Trash2, StickyNote } from 'lucide-react'
+import { FileUp, Trash2 } from 'lucide-react'
 
 type HeaderProps = {
     code: string
-    clearCard: () => void
     editing: Course
     setEditing: Dispatch<SetStateAction<Course>>
-    hideText: () => void
     handlePublish: () => void
     handleDelete: () => void
-    toggleOnlyNotes: () => void
-    onlyNotes: boolean
-    cardCount: number
     publishDisabled?: boolean
 }
 
-export default function Header({
-    code,
-    clearCard,
-    editing,
-    setEditing,
-    hideText,
-    handlePublish,
-    handleDelete,
-    toggleOnlyNotes,
-    onlyNotes,
-    cardCount,
-    publishDisabled = false
-}: HeaderProps) {
+export default function Header({ code, editing, setEditing, handlePublish, handleDelete, publishDisabled = false }: HeaderProps) {
     const fileInputRef = useRef<HTMLInputElement | null>(null)
 
     async function upload(event: ChangeEvent<HTMLInputElement>) {
@@ -75,73 +58,43 @@ export default function Header({
         }
     }
 
+    const action = 'grid size-8 cursor-pointer place-items-center rounded-lg text-login-100 transition-colors'
+
     return (
-        <div className='w-full p-4 flex flex-row justify-between items-center bg-login-900 rounded-lg mb-2'>
+        <header className='flex flex-wrap items-center justify-between gap-2 rounded-lg bg-login-900 py-2 pl-3 pr-2'>
             <Script src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.9.359/pdf.min.js' />
-            <div className='flex items-center gap-4'>
-                <h1 className='text-2xl font-bold text-white'>Editing {code}</h1>
-                <span className='text-login-300 text-sm'>{cardCount} cards</span>
-            </div>
-            <div className='flex items-center gap-2'>
+            <h1 className='text-sm font-semibold'>
+                <span className='sr-only'>Editing </span>
+                {code}
+            </h1>
+            <div className='flex items-center gap-1'>
+                <input type='file' accept='.pdf' ref={fileInputRef} hidden onChange={upload} />
                 <button
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-colors
-                        ${onlyNotes ? 'text-white bg-login-800' : 'text-login-300 hover:text-white hover:bg-login-800'}`}
-                    onClick={toggleOnlyNotes}
+                    title='Upload PDF'
+                    aria-label='Upload PDF'
+                    className={`${action} hover:bg-login-700 hover:text-login-50`}
+                    onClick={() => fileInputRef.current?.click()}
                 >
-                    <StickyNote size={16} />
-                    {onlyNotes ? 'Show All' : 'Only Notes'}
+                    <FileUp size={16} />
                 </button>
                 <button
-                    className='flex items-center gap-2 text-login-300 hover:text-white
-                        px-3 py-2 rounded-lg hover:bg-login-800 transition-colors'
-                    onClick={hideText}
-                >
-                    <EyeOff size={16} />
-                    Hide Notes
-                </button>
-                <>
-                    <input type='file' accept='.pdf' ref={fileInputRef} style={{ display: 'none' }} onChange={upload} />
-                    <button
-                        className='flex items-center gap-2 text-login-300 hover:text-white
-                            px-3 py-2 rounded-lg hover:bg-login-800 transition-colors'
-                        onClick={() => fileInputRef.current?.click()}
-                    >
-                        <FileUp size={16} />
-                        Upload PDF
-                    </button>
-                </>
-                <button
-                    className='flex items-center gap-2 text-login-300 hover:text-white
-                        px-3 py-2 rounded-lg hover:bg-login-800 transition-colors'
-                    onClick={clearCard}
-                >
-                    <Eraser size={16} />
-                    Clear Form
-                </button>
-                <button
-                    className='flex items-center gap-2 text-login-300 hover:text-red-500
-                        px-3 py-2 rounded-lg hover:bg-login-800 transition-colors'
+                    title='Delete course'
+                    aria-label='Delete course'
+                    className={`${action} hover:bg-red-500/10 hover:text-red-400`}
                     onClick={handleDelete}
                 >
                     <Trash2 size={16} />
-                    Delete Course
                 </button>
                 <button
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-colors ml-2
-                        ${
-                            publishDisabled
-                                ? 'bg-login-700/40 text-login-300 cursor-not-allowed opacity-60'
-                                : 'bg-login hover:bg-login/80 text-white'
-                        }`}
+                    className='ml-1 h-8 cursor-pointer rounded-lg bg-login px-4 text-sm font-medium text-black
+                        hover:bg-login/90 disabled:cursor-not-allowed disabled:bg-login-600 disabled:text-login-200'
                     onClick={handlePublish}
                     disabled={publishDisabled}
-                    aria-disabled={publishDisabled}
-                    title={publishDisabled ? 'No changes to publish' : undefined}
+                    title={publishDisabled ? 'No changes to save' : undefined}
                 >
-                    <Save size={16} />
-                    Publish Changes
+                    Save
                 </button>
             </div>
-        </div>
+        </header>
     )
 }

@@ -107,6 +107,8 @@ export default function AddCard({
                 <div className='bg-login-800 rounded-lg p-2 border border-login-700'>
                     <Editor
                         placeholder='Enter question...'
+                        className='[&_h1.text-lg]:text-xs [&_h1.text-lg]:font-normal
+                            [&_h1.text-lg]:mb-1 [&_h1.text-lg]:text-[#505050]'
                         courseId={courseId}
                         value={card.question.split('\n')}
                         customSaveLogic={true}
