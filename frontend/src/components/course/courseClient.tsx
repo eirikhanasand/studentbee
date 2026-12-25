@@ -25,7 +25,7 @@ export default function CourseClient({ course, id, current, courseId, fileId, fi
             {study && <Study courseCode={id} courseId={courseId} fileId={fileId} value={fileContent} />}
             {!study && (
                 <div className={'w-full col-span-6 max-h-full overflow-hidden flex flex-col'}>
-                    <Cards course={course} id={id} current={current} />
+                    <Cards key={`${id}-${current}`} course={course} id={id} current={current} />
                 </div>
             )}
             {!study && <Elements id={id} current={current} course={course} />}

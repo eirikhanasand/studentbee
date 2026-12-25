@@ -30,7 +30,7 @@ export default async function authMiddleware(req: FastifyRequest, res: FastifyRe
         name: tokenResult.userInfo.name
     }
 
-    userHandler({
+    await userHandler({
         id: tokenResult.userInfo.sub,
         email: tokenResult.userInfo.email,
         name: tokenResult.userInfo.name

@@ -59,6 +59,7 @@ type CardComment = {
 
 // Scoreboard
 type ScoreboardProps = {
+    rank: number
     name: string
     score: number
     time: number

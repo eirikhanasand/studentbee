@@ -15,14 +15,6 @@ export async function deleteUser(): Promise<{ id: string } | ErrorResponse> {
     return await deleteWrapper({ path: '/user' })
 }
 
-export async function updateScore(): Promise<{ id: string } | ErrorResponse> {
-    return await putWrapper({ path: '/user/score', data: { score: 1 } })
-}
-
-export async function updateTime(duration: number): Promise<{ id: string } | ErrorResponse> {
-    return await putWrapper({ path: '/user/time', data: { duration } })
-}
-
 // Courses
 export async function getCourses(): Promise<Courses[] | ErrorResponse> {
     return await getWrapper({ path: '/courses' })
@@ -71,8 +63,8 @@ export async function postCommentVote(data: { commentId: number; vote: boolean }
 }
 
 // Scoreboard
-export async function getScoreboard(): Promise<ScoreboardProps[] | ErrorResponse> {
-    return await getWrapper({ path: '/scoreboard' })
+export async function getScoreboard(limit: number): Promise<ScoreboardProps[] | ErrorResponse> {
+    return await getWrapper({ path: `/scoreboard?limit=${Number(limit)}`, options: { cache: 'no-store' } })
 }
 
 // Exam Grades

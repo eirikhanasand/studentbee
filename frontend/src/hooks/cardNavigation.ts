@@ -1,7 +1,7 @@
 import { useRouter } from 'next/navigation'
 import handleCardsNavigation, { handleKeyDown } from '@parent/src/utils/navigation'
-import { useEffect, useCallback, Dispatch, SetStateAction, RefObject } from 'react'
-import { updateScore } from '@utils/api'
+import { useEffect, useRef, useCallback, Dispatch, SetStateAction, RefObject } from 'react'
+import { recordProgress } from '@utils/progress'
 
 type UseCardNavigationProps = {
     current: number | undefined
@@ -37,11 +37,31 @@ export const useCardNavigation = ({
     indexMapping
 }: UseCardNavigationProps) => {
     const router = useRouter()
-    // const startFocusTime = useRef<Date | undefined>(undefined)
-    // const lastUserInteraction = useRef<Date | undefined>(undefined)
+    const finished = useRef(false)
+
+    useEffect(() => {
+        finished.current = false
+    }, [card?.id])
+
+    function revealAnswer() {
+        finished.current = true
+    }
 
     const checkAnswer = useCallback(
         (input: number[], attempted: number[], setAttempted: Dispatch<SetStateAction<number[]>>, next?: boolean) => {
+            const answers = [...new Set(input.filter((index) => index >= 0))]
+            const submitted = next || card.answers.length === 1
+            if (
+                submitted &&
+                !finished.current &&
+                answers.length > 0 &&
+                answers.length === card.answers.length &&
+                card.answers.every((answer) => answers.includes(answer))
+            ) {
+                finished.current = true
+                void recordProgress({ cardId: card.id, answers })
+            }
+
             if (
                 card.answers.every((answer) => input.includes(answer)) ||
                 card.answers.every((answer) => attempted.includes(answer)) ||
@@ -53,7 +73,6 @@ export const useCardNavigation = ({
                         setAttempted([])
                         router.push(`/course/${id}/${nextCard}`)
                         setAnimate('correct')
-                        updateScore()
                     } else if (next) {
                         setAttempted((prev) => [...prev, ...input])
                     }
@@ -118,5 +137,5 @@ export const useCardNavigation = ({
         return () => window.removeEventListener('keydown', keyDownHandler)
     }, [navigate])
 
-    return { navigate, checkAnswer }
+    return { navigate, checkAnswer, revealAnswer }
 }

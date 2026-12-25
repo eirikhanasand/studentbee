@@ -34,7 +34,7 @@ export default function Cards({ id, current, course }: CardsProps) {
     const [wait, setWait] = useState(card?.answers.length > 1 ? true : false)
     selectedRef.current = selected
 
-    const { navigate, checkAnswer } = useCardNavigation({
+    const { navigate, checkAnswer, revealAnswer } = useCardNavigation({
         current,
         id: id || 'PROG1001',
         card,
@@ -90,6 +90,7 @@ export default function Cards({ id, current, course }: CardsProps) {
     }, [card])
 
     useEffect(() => {
+        if (!card) return
         ;(async () => {
             const response = await getComments(card.id)
             if (Array.isArray(response)) {
@@ -197,6 +198,7 @@ export default function Cards({ id, current, course }: CardsProps) {
     }
 
     function showAnswers() {
+        revealAnswer()
         if (JSON.stringify(remainGreen) === JSON.stringify(card.answers)) {
             setAttempted([])
             setRemainGreen([])

@@ -23,7 +23,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 </nav>
                 <main className='row-start-2 p-2 row-span-full w-full rounded-lg h-full'>{children}</main>
                 <Toaster />
-                <TimeTracker />
+                {Cookies.get('access_token')?.value && <TimeTracker />}
             </body>
         </html>
     )

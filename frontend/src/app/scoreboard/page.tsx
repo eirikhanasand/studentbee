@@ -1,29 +1,16 @@
-import { PageContainer } from 'uibee/components'
-import { getScoreboard } from '@utils/api'
-import ListHeader from '@components/scoreboard/listHeader'
-import ScoreBoardEntry from '@components/scoreboard/scoreboardEntry'
+import Leaderboard from '@components/scoreboard/leaderboard'
 
-export default async function Page() {
-    const scoreboard = await getScoreboard()
-
+export default function Page() {
     return (
-        <PageContainer title='Scoreboard'>
-            <div className='w-full h-full flex justify-start'>
-                {!Array.isArray(scoreboard) || scoreboard.length === 0 ? (
-                    <h1 className='text-login-200 mt-10 text-xl'>The scoreboard is empty.</h1>
-                ) : (
-                    <div className='w-full max-w-7xl mt-8 overflow-hidden rounded-lg border border-login-700 shadow-lg'>
-                        <table className='w-full text-left border-collapse'>
-                            <ListHeader />
-                            <tbody className='divide-y divide-login-700'>
-                                {scoreboard.map((user: ScoreboardProps, index: number) => (
-                                    <ScoreBoardEntry key={index} user={user} index={index} />
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
-            </div>
-        </PageContainer>
+        <section className='mx-auto flex h-[calc(100dvh-var(--h-navbar)-1rem)] max-w-4xl flex-col gap-4 py-4'>
+            <header>
+                <h1 className='text-xl font-bold'>Scoreboard</h1>
+                <p className='mt-1 text-sm opacity-70'>
+                    Earn a point per correct card. To score it again, solve three other cards in the deck, or all the others in smaller
+                    decks. Single-card decks have a five-minute cooldown.
+                </p>
+            </header>
+            <Leaderboard />
+        </section>
     )
 }
