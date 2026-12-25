@@ -1,6 +1,5 @@
 import { Dispatch, SetStateAction } from 'react'
 import { Eye, EyeOff, MessagesSquare, ThumbsDown, ThumbsUp } from 'lucide-react'
-import voteColor from '../comments/voteColor'
 
 type QuestionFooterProps = {
     card: Card
@@ -23,7 +22,7 @@ export default function QuestionFooter({
     showAnswers,
     remainGreen
 }: QuestionFooterProps) {
-    const voteButton = 'flex h-9 w-6 cursor-pointer items-center transition-colors'
+    const voteButton = 'flex h-9 w-6 cursor-pointer items-center text-login-100 transition-colors'
     const actionButton = 'cursor-pointer rounded-full text-login-100 transition-colors hover:bg-login-100/10 focus-visible:outline-login'
     const hasVotes = card.rating !== 0 || card.hasVotes || card.vote != null
     const score = card.rating > 0 ? `+${card.rating}` : card.rating
@@ -41,7 +40,7 @@ export default function QuestionFooter({
                     title='Upvote'
                     aria-label='Upvote'
                     aria-pressed={clientVote === 1}
-                    className={`${voteButton} pb-2.5 pl-2 ${voteColor('up', clientVote)}`}
+                    className={`${voteButton} pb-2.5 pl-2 hover:text-green-400/50 aria-pressed:text-green-400/50`}
                     onClick={() => handleVote(true)}
                 >
                     <ThumbsUp className='relative z-10 translate-x-1 fill-login-900' size={16} aria-hidden='true' />
@@ -51,7 +50,7 @@ export default function QuestionFooter({
                     title='Downvote'
                     aria-label='Downvote'
                     aria-pressed={clientVote === -1}
-                    className={`${voteButton} pt-2.5 pr-2 ${voteColor('down', clientVote)}`}
+                    className={`${voteButton} pt-2.5 pr-2 hover:text-red-400/50 aria-pressed:text-red-400/50`}
                     onClick={() => handleVote(false)}
                 >
                     <ThumbsDown className='-translate-x-1' size={16} aria-hidden='true' />
