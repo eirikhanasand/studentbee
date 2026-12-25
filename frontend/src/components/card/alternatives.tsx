@@ -32,20 +32,20 @@ export default function Alternatives({
     function getColor(index: number): string {
         const originalIndex = indexMapping[index]
         if (remainGreen.includes(originalIndex)) {
-            return 'bg-green-500'
+            return 'bg-green-500/65'
         }
 
         if (!wait) {
             for (let i = 0; i < attempted.length; i++) {
                 if (answers.includes(originalIndex) && attempted.includes(originalIndex)) {
-                    return 'bg-green-500'
+                    return 'bg-green-500/65'
                 }
             }
         }
 
         if (!wait) {
             if (attempted.includes(originalIndex) && !answers.includes(originalIndex)) {
-                return 'bg-red-800'
+                return 'bg-red-800/75'
             }
         }
 
@@ -54,7 +54,7 @@ export default function Alternatives({
                 if (!remainGreen.includes(originalIndex)) {
                     setRemainGreen([...remainGreen, originalIndex])
                 }
-                return 'bg-green-500'
+                return 'bg-green-500/65'
             }
         }
 
