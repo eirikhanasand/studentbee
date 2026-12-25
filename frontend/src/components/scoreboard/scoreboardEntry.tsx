@@ -8,7 +8,7 @@ export default function ScoreBoardEntry({ user, rank }: { user: ScoreboardProps;
                 {user.name}
             </td>
             <td className='px-2 text-center font-mono text-xs whitespace-nowrap opacity-80 sm:text-sm'>{humanizeTime(user.time)}</td>
-            <td className='px-2 text-center font-semibold text-login'>{user.score}</td>
+            <td className='px-2 text-center'>{user.score}</td>
         </tr>
     )
 }
