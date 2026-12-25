@@ -44,42 +44,46 @@ function AddCourse() {
         }
     }
 
+    const input =
+        'h-10 w-full rounded-lg border border-login-100/20 bg-login-900/60 px-3 text-base caret-login outline-hidden focus:border-login/50'
+
     return (
-        <div className='w-full h-full grid place-items-center'>
-            <div
-                className='bg-login-100/10 backdrop-blur-md border border-login-100/20 rounded-2xl shadow-lg p-8 px-100
-                 w-full max-w-md text-center flex flex-col items-center gap-4'
+        <div className='grid min-h-full place-items-center p-2'>
+            <form
+                onSubmit={handleSubmit}
+                className='w-full min-w-0 max-w-md space-y-5 rounded-2xl border border-login-100/20 bg-login-100/10 p-5 shadow-lg sm:p-7
+                    [@media(max-height:420px)]:space-y-2 [@media(max-height:420px)]:py-2'
             >
-                <h1 className='text-lg font-semibold'>Add course</h1>
-                <form onSubmit={handleSubmit} className='space-y-4 w-4/5'>
+                <h1 className='text-center text-lg font-semibold'>Add course</h1>
+                <label className='grid gap-2 text-sm font-medium'>
+                    Course ID
                     <input
                         value={formData.id}
                         onChange={(e) => setFormData((prev) => ({ ...prev, id: e.target.value.toUpperCase().slice(0, 10) }))}
-                        type='text'
-                        placeholder='Course ID (PROG1001)'
-                        className='bg-login-100/10 rounded-lg overflow-hidden px-2 h-8 w-full outline-hidden caret-login'
+                        placeholder='PROG1001'
+                        className={input}
                         required
                     />
-
+                </label>
+                <label className='grid gap-2 text-sm font-medium'>
+                    Course name
                     <input
                         value={formData.name}
                         onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value.slice(0, 100) }))}
-                        type='text'
-                        placeholder='Course Name (Grunnleggende programmering)'
-                        className='bg-login-100/10 rounded-lg overflow-hidden px-2 h-8 w-full outline-hidden caret-login'
+                        placeholder='Programmering'
+                        className={input}
                         required
                     />
-
-                    <button
-                        type='submit'
-                        disabled={loading || !formData.id.trim() || !formData.name.trim()}
-                        className='grid w-full bg-login/70 outline outline-login/90 rounded-lg font-semibold h-8 place-items-center
-                            cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
-                    >
-                        {loading ? 'Adding...' : 'Add course'}
-                    </button>
-                </form>
-            </div>
+                </label>
+                <button
+                    type='submit'
+                    disabled={loading || !formData.id.trim() || !formData.name.trim()}
+                    className='h-10 w-full cursor-pointer rounded-lg bg-login font-semibold text-black transition-opacity
+                        hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50'
+                >
+                    {loading ? 'Adding...' : 'Add course'}
+                </button>
+            </form>
         </div>
     )
 }
