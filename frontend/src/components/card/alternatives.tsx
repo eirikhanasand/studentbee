@@ -48,6 +48,7 @@ export default function Alternatives({
             {shuffledAlternatives.map((answer, index) => (
                 <button
                     key={index}
+                    data-answer
                     onClick={() => {
                         const originalIndex = indexMapping[index]
                         checkAnswer([originalIndex])

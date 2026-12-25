@@ -29,6 +29,7 @@ export default async function courseHandler(req: FastifyRequest, res: FastifyRep
         const result = await run(
             `
             SELECT c.*,
+                (SELECT content FROM files WHERE course_id = c.id AND name = 'root' AND parent IS NULL ORDER BY id LIMIT 1) AS root,
                 COALESCE(json_agg(
                     DISTINCT jsonb_build_object(
                         'id', cards.id,
@@ -50,9 +51,6 @@ export default async function courseHandler(req: FastifyRequest, res: FastifyRep
                              FROM card_votes cv2 WHERE cv2.card_id = cards.id), 0)
                     )
                 ) FILTER (WHERE cards.id IS NOT NULL), '[]') as cards,
-                COALESCE(json_agg(
-                    DISTINCT jsonb_build_object('username', cv.user_id, 'vote', cv.is_upvote)
-                ) FILTER (WHERE cv.id IS NOT NULL), '[]') as votes,
                 COALESCE(count(CASE WHEN cv.is_upvote THEN 1 END) 
                             - count(CASE WHEN cv.is_upvote = false THEN 1 END), 0)::INT as rating
             FROM courses c
@@ -73,15 +71,14 @@ export default async function courseHandler(req: FastifyRequest, res: FastifyRep
             id: rows[0].id,
             code: rows[0].code,
             name: rows[0].name,
-            notes: rows[0].notes,
+            notes: rows[0].root ?? rows[0].notes,
             learningBased: rows[0].learning_based,
             createdBy: rows[0].created_by,
             createdAt: rows[0].created_at,
             updatedBy: rows[0].updated_by,
             updatedAt: rows[0].updated_at,
-            votes: rows[0].votes,
             rating: rows[0].rating,
-            cards: rows[0].cards
+            cards: rows[0].cards.sort((a: { id: number }, b: { id: number }) => a.id - b.id)
         }
 
         return res.send(course)

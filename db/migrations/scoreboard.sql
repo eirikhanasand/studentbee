@@ -5,4 +5,6 @@ CREATE TABLE IF NOT EXISTS card_scores (
     PRIMARY KEY (user_id, card_id)
 );
 
+CREATE INDEX IF NOT EXISTS card_scores_card_id_idx ON card_scores(card_id);
+
 ALTER TABLE users ADD COLUMN IF NOT EXISTS recent_activity INT8MULTIRANGE NOT NULL DEFAULT '{}';

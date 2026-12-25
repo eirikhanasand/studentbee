@@ -45,6 +45,7 @@ export default function ToolTips({ onClose }: { onClose: () => void }) {
                 <Shortcut label='Choose answer 10' keys={['0']} />
                 <Shortcut label='Select next answer' keys={['↑', 'W']} />
                 <Shortcut label='Select previous answer' keys={['↓']} />
+                <Shortcut label='Move without selecting' keys={['Shift ↑', 'Shift ↓']} />
                 <Shortcut label='Submit answer' keys={['Enter', '→', 'D', 'N']} />
                 <h3 className='mt-4 mb-2 border-t border-login-500 pt-4 text-xs font-medium uppercase tracking-wider text-login-100'>
                     Navigation

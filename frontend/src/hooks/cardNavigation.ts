@@ -52,14 +52,15 @@ export const useCardNavigation = ({
                 answers.length > 0 && answers.length === card.answers.length && card.answers.every((answer) => answers.includes(answer))
 
             setAttempted(answers)
-            if (!correct) return
+            const pass = next && (finished.current || !card.answers.length)
+            if (!correct && !pass) return
 
-            if (!finished.current) {
+            if (correct && !finished.current) {
                 finished.current = true
                 void recordProgress({ cardId: card.id, answers })
             }
 
-            if (next && !wait && current !== undefined) {
+            if (next && (!wait || !correct) && current !== undefined) {
                 const nextCard = current + 2 <= cards.length ? current + 2 : 0
                 router.push(`/course/${id}/${nextCard}`)
                 setAnimate('correct')

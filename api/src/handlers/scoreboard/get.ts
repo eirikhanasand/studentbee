@@ -3,20 +3,21 @@ import run from '#db'
 
 export default async function getScoreboard(req: FastifyRequest, res: FastifyReply) {
     const { limit, versions } = req.query as { limit?: string; versions?: string }
-    const count = limit === undefined ? null : Number(limit)
-    if (count !== null && (!Number.isSafeInteger(count) || count < 1)) {
+    const count = Math.min(limit === undefined ? 10 : Number(limit), 100)
+    if (!Number.isSafeInteger(count) || count < 1) {
         return res.status(400).send({ error: 'Invalid leaderboard size' })
     }
 
     try {
         res.header('Cache-Control', 'no-store')
-        if (typeof versions === 'string' && count) {
+        if (typeof versions === 'string') {
             const result = await run(
                 `
                 WITH ranked AS (
                     SELECT name, score, time, rank() OVER (ORDER BY score DESC)::int AS rank,
                            row_number() OVER (ORDER BY score DESC, lower(name), user_id) AS position
                     FROM users
+                    WHERE score > 0
                     ORDER BY position
                     LIMIT $1
                 ), batches AS (
@@ -38,6 +39,7 @@ export default async function getScoreboard(req: FastifyRequest, res: FastifyRep
             `
             SELECT name, score, time, RANK() OVER (ORDER BY score DESC)::int AS rank
             FROM users
+            WHERE score > 0
             ORDER BY score DESC, LOWER(name), user_id
             LIMIT $1
         `,

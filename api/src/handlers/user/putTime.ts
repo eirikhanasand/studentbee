@@ -1,11 +1,13 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import run from '#db'
 
-type Activity = { start: number; end: number }
+type Activity = { start: number; end: number; now?: number }
 
 export default async function putUserTime(req: FastifyRequest, res: FastifyReply) {
-    const { start, end } = (req.body as Activity) ?? {}
     const now = Math.floor(Date.now() / 1000)
+    const { now: sent = now, ...activity } = (req.body as Activity) ?? {}
+    const start = activity.start + now - sent
+    const end = activity.end + now - sent
     if (
         !Number.isSafeInteger(start) ||
         !Number.isSafeInteger(end) ||

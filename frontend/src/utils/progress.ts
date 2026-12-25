@@ -8,7 +8,7 @@ export async function recordProgress(data: Progress) {
             const response = await fetch(`/api/progress?kind=${kind}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
+                body: JSON.stringify({ ...data, now: Math.floor(Date.now() / 1000) }),
                 keepalive: true
             })
             if (response.ok || response.status < 500) return

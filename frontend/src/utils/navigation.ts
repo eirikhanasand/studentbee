@@ -191,6 +191,11 @@ export function handleKeyDown({ event, navigate }: HandleKeyDownProps) {
         return
     }
 
+    if (event.key === 'Enter') {
+        if (activeElement?.closest('a, button:not([data-answer])')) return
+        event.preventDefault()
+    }
+
     switch (event.key) {
         case 'd':
         case 'D':

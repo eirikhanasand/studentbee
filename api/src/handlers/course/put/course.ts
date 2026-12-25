@@ -4,6 +4,7 @@ import { runInTransaction } from '#db'
 export default async function putCourse(req: FastifyRequest, res: FastifyReply): Promise<void> {
     const { id } = (req.params as { id: string }) ?? {}
     type Card = {
+        id?: number
         question: string
         alternatives: string[]
         answers: string[]
@@ -39,7 +40,7 @@ export default async function putCourse(req: FastifyRequest, res: FastifyReply):
             )
 
             if (result.rowCount === 0) {
-                return res.status(404).send({ error: 'Course not found' })
+                return null
             }
 
             const rootFileUpdate = await client.query(
@@ -69,16 +70,33 @@ export default async function putCourse(req: FastifyRequest, res: FastifyReply):
                 )
             }
 
-            if (Array.isArray(cards)) {
-                await client.query('DELETE FROM cards WHERE course_id = $1', [id])
+            const existing = await client.query('UPDATE cards SET question = gen_random_uuid() WHERE course_id = $1 RETURNING id', [id])
+            const missing = new Set(existing.rows.map((row) => row.id))
 
-                for (const card of cards) {
-                    const { question, alternatives, answers, theme, source, help } = card
+            for (const { id: cardId, question, alternatives, answers, theme, source, help } of cards) {
+                const values = [question, alternatives, answers, theme ?? null, source ?? null, help ?? null, userId, id]
 
+                if (missing.delete(cardId)) {
+                    await client.query(
+                        `
+                        UPDATE cards
+                        SET
+                            question = $1,
+                            alternatives = $2,
+                            answers = $3,
+                            theme = $4,
+                            source = $5,
+                            help = $6,
+                            updated_by = $7,
+                            updated_at = NOW()
+                        WHERE course_id = $8 AND id = $9;
+                        `,
+                        [...values, cardId]
+                    )
+                } else {
                     await client.query(
                         `
                         INSERT INTO cards (
-                            course_id,
                             question,
                             alternatives,
                             answers,
@@ -86,16 +104,23 @@ export default async function putCourse(req: FastifyRequest, res: FastifyReply):
                             source,
                             help,
                             created_by,
-                            updated_by
-                        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $8);
+                            updated_by,
+                            course_id
+                        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $7, $8);
                         `,
-                        [id, question, alternatives, answers, theme ?? null, source ?? null, help ?? null, req.user?.id]
+                        values
                     )
                 }
             }
 
+            await client.query('DELETE FROM cards WHERE course_id = $1 AND id = ANY($2)', [id, [...missing]])
+
             return result.rows[0]
         })
+
+        if (!updatedCourse) {
+            return res.status(404).send({ error: 'Course not found' })
+        }
 
         return res.status(200).send({ id: updatedCourse.id })
     } catch (error) {
