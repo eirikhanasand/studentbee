@@ -66,7 +66,19 @@ export default function Elements({ id, current, course }: ElementsProps) {
 // Gets all the course questions
 function GetQuestions({ cards, current, id }: QuestionsProps) {
     const router = useRouter()
+    const questionList = useRef<HTMLDivElement>(null)
     const activeQuestion = useRef<HTMLButtonElement>(null)
+
+    useEffect(() => {
+        const observer = new ResizeObserver((entries) => {
+            for (const { target } of entries) {
+                target.toggleAttribute('data-overflow', target.scrollWidth > target.clientWidth)
+            }
+        })
+
+        questionList.current?.querySelectorAll('[data-question]').forEach((label) => observer.observe(label))
+        return () => observer.disconnect()
+    }, [cards, current])
 
     useEffect(() => {
         const question = activeQuestion.current
@@ -99,8 +111,8 @@ function GetQuestions({ cards, current, id }: QuestionsProps) {
 
     return (
         <div className='flex h-full flex-col gap-2'>
-            <h1 className='text-lg font-semibold text-login-100 pl-2'>Questions</h1>
-            <div className='flex min-h-0 flex-col gap-2 overflow-y-auto noscroll'>
+            <h1 className='sr-only'>Questions</h1>
+            <div ref={questionList} className='flex min-h-0 flex-col gap-2 overflow-y-auto noscroll'>
                 {cards.map((card, i) => {
                     const index = i + 1
                     const isActive = current === i
@@ -120,14 +132,16 @@ function GetQuestions({ cards, current, id }: QuestionsProps) {
                                 }
                             `}
                         >
-                            <div className='flex justify-between w-full items-center gap-4'>
+                            <div className='flex justify-between w-full items-center gap-2'>
                                 <span
-                                    className={`text-sm text-left truncate flex-1
+                                    data-question
+                                    className={`text-sm text-left overflow-hidden whitespace-nowrap flex-1
+                                        data-overflow:mask-r-from-[calc(100%-2.5rem)] data-overflow:mask-r-to-100%
                                         ${isActive ? 'text-login-50 font-medium' : 'text-login-300 group-hover:text-login-100'}`}
                                 >
                                     {card.question}
                                 </span>
-                                <span className={`text-xs font-mono min-w-6 text-right ${isActive ? 'text-login' : 'text-login-600'}`}>
+                                <span className={`text-xs font-mono shrink-0 text-right ${isActive ? 'text-login' : 'text-login-500'}`}>
                                     {index}
                                 </span>
                             </div>
