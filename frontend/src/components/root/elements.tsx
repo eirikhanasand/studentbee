@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
 type ElementsProps = {
@@ -53,9 +54,9 @@ export default function Elements({ id, current, course }: ElementsProps) {
     }
 
     return (
-        <div className='hidden xl:inline-flex! flex-col w-full rounded-lg col-span-2 overflow-hidden'>
+        <div className='hidden xl:inline-flex! [contain:size] flex-col w-full rounded-lg col-span-2 overflow-hidden'>
             <Help />
-            <div className='w-full h-full rounded-lg'>
+            <div className='w-full h-full min-h-0 rounded-lg'>
                 <GetQuestions cards={cards} current={current} id={id} />
             </div>
         </div>
@@ -65,32 +66,52 @@ export default function Elements({ id, current, course }: ElementsProps) {
 // Gets all the course questions
 function GetQuestions({ cards, current, id }: QuestionsProps) {
     const router = useRouter()
-    const currentIndex = current || 0
-    const maxVisibleQuestions = 14
-    const previousQuestionCount = 5
-    const preferredStartIndex = Math.max(0, currentIndex - previousQuestionCount)
-    const endIndex = Math.min(cards.length, preferredStartIndex + maxVisibleQuestions)
-    const startIndex = Math.max(0, endIndex - maxVisibleQuestions)
-    const relevant = cards.slice(startIndex, endIndex)
+    const activeQuestion = useRef<HTMLButtonElement>(null)
+
+    useEffect(() => {
+        const question = activeQuestion.current
+        if (!question) {
+            return
+        }
+
+        function centerOnArrow(event: KeyboardEvent) {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') {
+                return
+            }
+
+            if (
+                event.target instanceof HTMLElement &&
+                !event.target.isContentEditable &&
+                !event.target.matches('input, textarea, select')
+            ) {
+                question?.scrollIntoView({ block: 'center' })
+            }
+        }
+
+        question.scrollIntoView({ block: 'center' })
+        window.addEventListener('keydown', centerOnArrow)
+        return () => window.removeEventListener('keydown', centerOnArrow)
+    }, [current, id])
 
     if (!cards.length) {
         return
     }
 
     return (
-        <div className='flex flex-col gap-4 p-1'>
-            <h1 className='text-lg font-semibold text-login-100 pl-1'>Questions</h1>
-            <div className='flex flex-col gap-2'>
-                {relevant.map((card, i) => {
-                    const index = startIndex + i + 1
-                    const isActive = current === index - 1
+        <div className='flex h-full flex-col gap-4 py-1'>
+            <h1 className='text-lg font-semibold text-login-100 pl-2'>Questions</h1>
+            <div className='flex min-h-0 flex-col gap-2 overflow-y-auto noscroll px-1'>
+                {cards.map((card, i) => {
+                    const index = i + 1
+                    const isActive = current === i
 
                     return (
                         <button
                             onClick={() => router.push(`/course/${id}/${index}`)}
-                            key={i}
+                            key={card.id}
+                            ref={isActive ? activeQuestion : null}
                             className={`
-                                group relative w-full px-4 py-3 cursor-pointer rounded-xl flex items-center transition-all duration-200
+                                group relative w-full shrink-0 px-4 py-3 cursor-pointer rounded-xl flex items-center transition-all duration-200
                                 ${
                                     isActive
                                         ? `bg-login-800 pl-5 shadow-md before:absolute before:inset-y-0 before:left-0
