@@ -38,7 +38,7 @@ export default function Elements({ id, current, course }: ElementsProps) {
     }
 
     const cards = course.cards
-    const help = current ? course.cards[current]?.help : null
+    const help = cards[current ?? 0]?.help
 
     function Help() {
         if (help) {

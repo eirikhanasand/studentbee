@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers'
 import { getUser, deleteUser } from '@utils/api'
 import { humanizeTime } from '@utils/time'
 import { redirect } from 'next/navigation'
@@ -9,7 +10,11 @@ async function deleteUserAction() {
     if ('error' in result) {
         throw new Error(result.error)
     } else {
-        redirect('/api/logout')
+        const session = await cookies()
+        for (const name of ['access_token', 'user_id', 'user_name', 'user_nickname', 'user_email', 'user_groups']) {
+            session.delete(name)
+        }
+        redirect('/login')
     }
 }
 

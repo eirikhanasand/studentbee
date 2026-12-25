@@ -43,11 +43,9 @@ export default function Cards({ id, current, course }: CardsProps) {
         setAnimateAnswer,
         setSelected,
         selectedRef,
-        attempted,
         setAttempted,
         wait,
         setWait,
-        remainGreen,
         indexMapping
     })
 
@@ -217,7 +215,6 @@ export default function Cards({ id, current, course }: CardsProps) {
                     comments={comments}
                     current={current}
                     selected={selected}
-                    animateAnswer={animateAnswer}
                     attempted={attempted}
                     remainGreen={remainGreen}
                     wait={wait}
@@ -230,7 +227,6 @@ export default function Cards({ id, current, course }: CardsProps) {
                     handleVote={handleVote}
                     setSelected={setSelected}
                     setAttempted={setAttempted}
-                    setRemainGreen={setRemainGreen}
                     setShowComments={setShowComments}
                     showAnswers={showAnswers}
                 />

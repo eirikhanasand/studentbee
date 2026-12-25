@@ -8,7 +8,6 @@ type QuestionProps = {
     cards: Card[]
     current: number | undefined
     selected: number[]
-    animateAnswer: string
     attempted: number[]
     remainGreen: number[]
     wait: boolean
@@ -20,15 +19,13 @@ type QuestionProps = {
     courseId: string
     setAttempted: Dispatch<SetStateAction<number[]>>
     setSelected: Dispatch<SetStateAction<number[]>>
-    setRemainGreen: Dispatch<SetStateAction<number[]>>
     handleVote: (vote: boolean) => void
     setShowComments: Dispatch<SetStateAction<boolean>>
     showAnswers: () => void
-    checkAnswer: (input: number[], attempted: number[], setAttempted: Dispatch<SetStateAction<number[]>>) => void
+    checkAnswer: (input: number[], next?: boolean) => void
 }
 
 export default function Question({
-    animateAnswer,
     attempted,
     card,
     cards,
@@ -43,7 +40,6 @@ export default function Question({
     handleVote,
     setSelected,
     setAttempted,
-    setRemainGreen,
     setShowComments,
     showAnswers,
     indexMapping,
@@ -89,7 +85,6 @@ export default function Question({
                 <div key={card.id} className='min-h-16 flex-1 overflow-y-auto noscroll'>
                     <Alternatives
                         selected={selected}
-                        animateAnswer={animateAnswer}
                         attempted={attempted}
                         answers={card.answers}
                         remainGreen={remainGreen}
@@ -97,7 +92,6 @@ export default function Question({
                         setSelected={setSelected}
                         checkAnswer={checkAnswer}
                         setAttempted={setAttempted}
-                        setRemainGreen={setRemainGreen}
                         indexMapping={indexMapping}
                         shuffledAlternatives={shuffledAlternatives}
                     />

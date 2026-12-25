@@ -12,11 +12,9 @@ type UseCardNavigationProps = {
     setAnimateAnswer: Dispatch<SetStateAction<string>>
     setSelected: Dispatch<SetStateAction<number[]>>
     selectedRef: RefObject<number[]>
-    attempted: number[]
     setAttempted: Dispatch<SetStateAction<number[]>>
     wait: boolean
     setWait: Dispatch<SetStateAction<boolean>>
-    remainGreen: number[]
     indexMapping: number[]
 }
 
@@ -29,11 +27,9 @@ export const useCardNavigation = ({
     setAnimateAnswer,
     setSelected,
     selectedRef,
-    attempted,
     setAttempted,
     wait,
     setWait,
-    remainGreen,
     indexMapping
 }: UseCardNavigationProps) => {
     const router = useRouter()
@@ -48,45 +44,28 @@ export const useCardNavigation = ({
     }
 
     const checkAnswer = useCallback(
-        (input: number[], attempted: number[], setAttempted: Dispatch<SetStateAction<number[]>>, next?: boolean) => {
+        (input: number[], next = false) => {
+            if (!next && card.answers.length > 1) return
+
             const answers = [...new Set(input.filter((index) => index >= 0))]
-            const submitted = next || card.answers.length === 1
-            if (
-                submitted &&
-                !finished.current &&
-                answers.length > 0 &&
-                answers.length === card.answers.length &&
-                card.answers.every((answer) => answers.includes(answer))
-            ) {
+            const correct =
+                answers.length > 0 && answers.length === card.answers.length && card.answers.every((answer) => answers.includes(answer))
+
+            setAttempted(answers)
+            if (!correct) return
+
+            if (!finished.current) {
                 finished.current = true
                 void recordProgress({ cardId: card.id, answers })
             }
 
-            if (
-                card.answers.every((answer) => input.includes(answer)) ||
-                card.answers.every((answer) => attempted.includes(answer)) ||
-                (remainGreen[0] === card.answers[0] && card.answers.length <= 1)
-            ) {
-                if (current != undefined) {
-                    const nextCard = current + 2 <= cards.length ? current + 2 : 0
-                    if (next && !wait) {
-                        setAttempted([])
-                        router.push(`/course/${id}/${nextCard}`)
-                        setAnimate('correct')
-                    } else if (next) {
-                        setAttempted((prev) => [...prev, ...input])
-                    }
-                }
-            } else {
-                if (!(card.answers.length > 1)) {
-                    setAttempted((prev) => [...prev, ...input])
-                }
-                if (!attempted.every((answer) => input.includes(answer))) {
-                    setAttempted((prev) => [...prev, ...input])
-                }
+            if (next && !wait && current !== undefined) {
+                const nextCard = current + 2 <= cards.length ? current + 2 : 0
+                router.push(`/course/${id}/${nextCard}`)
+                setAnimate('correct')
             }
         },
-        [current, router, id, card, cards, setAnimate, wait, remainGreen]
+        [current, router, id, card, cards, setAnimate, setAttempted, wait]
     )
 
     const navigate = useCallback(
@@ -102,7 +81,6 @@ export const useCardNavigation = ({
                 card,
                 cards,
                 selectedRef,
-                attempted,
                 setAttempted,
                 wait,
                 setWait,
@@ -119,7 +97,6 @@ export const useCardNavigation = ({
             card,
             cards,
             selectedRef,
-            attempted,
             setAttempted,
             wait,
             setWait,
