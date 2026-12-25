@@ -51,7 +51,7 @@ export default function Question({
 }: QuestionProps) {
     return (
         <div className='w-full h-full bg-login-900 rounded-2xl p-6 md:p-8 flex flex-col shadow-sm border border-login-800/50'>
-            <div className='relative w-full h-full overflow-auto mb-2 noscroll flex flex-col gap-4'>
+            <div className='relative w-full min-h-0 flex-1 overflow-auto mb-2 noscroll flex flex-col gap-4'>
                 <div className='flex justify-between items-center w-full pb-4 border-b border-login-800/50 mb-2'>
                     <span
                         className={`text-xs font-medium px-3 py-1 rounded-full border 
@@ -97,20 +97,18 @@ export default function Question({
                         indexMapping={indexMapping}
                         shuffledAlternatives={shuffledAlternatives}
                     />
-                    <div className='mt-auto pt-4 border-t border-login-800/50'>
-                        <QuestionFooter
-                            card={card}
-                            clientVote={clientVote}
-                            showComments={showComments}
-                            comments={comments}
-                            remainGreen={remainGreen}
-                            handleVote={handleVote}
-                            setShowComments={setShowComments}
-                            showAnswers={showAnswers}
-                        />
-                    </div>
                 </div>
             </div>
+            <QuestionFooter
+                card={card}
+                clientVote={clientVote}
+                showComments={showComments}
+                comments={comments}
+                remainGreen={remainGreen}
+                handleVote={handleVote}
+                setShowComments={setShowComments}
+                showAnswers={showAnswers}
+            />
         </div>
     )
 }

@@ -32,6 +32,7 @@ type Card = {
     alternatives: string[]
     answers: number[]
     vote?: boolean | null
+    hasVotes?: boolean
     source: string | null
     theme: string | null
     rating: number
