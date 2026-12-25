@@ -93,7 +93,8 @@ function GetQuestions({ cards, current, id }: QuestionsProps) {
                                 group relative w-full px-4 py-3 cursor-pointer rounded-xl flex items-center transition-all duration-200
                                 ${
                                     isActive
-                                        ? 'bg-login-800 border-l-4 border-l-login shadow-md'
+                                        ? `bg-login-800 pl-5 shadow-md before:absolute before:inset-y-0 before:left-0
+                                           before:w-3 before:rounded-l-xl before:border-l-4 before:border-l-login`
                                         : 'bg-login-900/50 hover:bg-login-800/80 hover:pl-5'
                                 }
                             `}
