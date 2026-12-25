@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 type ElementsProps = {
     id?: string
     current?: number
-    course: Course | null
+    course: Course
 }
 
 type QuestionsProps = {
@@ -14,29 +14,6 @@ type QuestionsProps = {
 }
 
 export default function Elements({ id, current, course }: ElementsProps) {
-    const error = !course ? 'No course selected' : course.id.toString()
-
-    if (!course) {
-        return (
-            <div
-                className='col-span-2 bg-login-100/10 backdrop-blur-md border border-login-100/20 rounded-2xl shadow-lg p-8 px-100
-                w-full max-w-md text-center gap-6 grid place-items-center self-center'
-            >
-                <h1 className='text-lg font-semibold'>Questions Unavailable</h1>
-                <h1 className='px-8'>The question list is currently unavailable. Please try again later.</h1>
-                <h1 className='text-sm'>Details: {error}</h1>
-            </div>
-        )
-    }
-
-    if (current === -1) {
-        return (
-            <div className='hidden xl:grid w-full h-full rounded-lg col-span-6 gap-8 overflow-hidden'>
-                <h1 className='text-xl'>Course complete.</h1>
-            </div>
-        )
-    }
-
     const cards = course.cards
     const help = cards[current ?? 0]?.help
 

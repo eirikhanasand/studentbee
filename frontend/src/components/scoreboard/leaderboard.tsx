@@ -65,7 +65,7 @@ export default function Leaderboard() {
             {loaded && !failed && !rows.length && <p>No scores yet.</p>}
             {rows.length > 0 && (
                 <div className='w-full max-w-7xl mt-8 overflow-x-auto rounded-lg border border-login-700 shadow-lg'>
-                    <table className='w-full text-left border-collapse'>
+                    <table className='w-full text-left border-collapse max-sm:table-fixed'>
                         <ListHeader />
                         <tbody className='divide-y divide-login-700'>
                             {rows.slice(0, limit).map((user, index) => (
