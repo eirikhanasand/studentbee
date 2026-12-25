@@ -17,15 +17,24 @@ export default async function putUserTime(req: FastifyRequest, res: FastifyReply
         return res.status(400).send({ error: 'Invalid activity interval' })
     }
 
-    // The row lock serializes overlapping tabs and retries. Only credit unseen seconds.
     await run(
         `
+        WITH activity AS (
+            SELECT int8multirange(int8range($2, $3)) AS reported,
+                   int8multirange(int8range($4, NULL)) AS recent
+        )
         UPDATE users
-        SET time = time + ($3::bigint - GREATEST(last_active_second, $2::bigint)),
-            last_active_second = $3, last_time_update = NOW(), updated_at = NOW()
-        WHERE user_id = $1 AND last_active_second < $3
+        SET time = time + (
+                SELECT COALESCE(SUM(upper(span) - lower(span)), 0)
+                FROM unnest(reported - recent_activity) AS span
+            ),
+            recent_activity = (recent_activity + reported) * recent,
+            last_time_update = NOW(),
+            updated_at = NOW()
+        FROM activity
+        WHERE user_id = $1 AND NOT recent_activity @> reported
         `,
-        [req.user!.id, start, end]
+        [req.user!.id, start, end, now - 120]
     )
 
     return res.status(204).send()

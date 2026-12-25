@@ -58,6 +58,11 @@ type CardComment = {
 }
 
 // Scoreboard
+type ScoreBatch = {
+    version: string
+    rows: ScoreboardProps[] | null
+}
+
 type ScoreboardProps = {
     rank: number
     name: string

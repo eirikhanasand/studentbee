@@ -12,6 +12,7 @@ export default function Leaderboard() {
     const [limit, setLimit] = useState(batch)
     const [failed, setFailed] = useState(false)
     const [loaded, setLoaded] = useState(false)
+    const batches = useRef<ScoreBatch[]>([])
     const sentinel = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
@@ -22,11 +23,20 @@ export default function Leaderboard() {
             if (document.hidden || pending) return
             pending = true
             try {
-                // Refresh the entire visible range so rank changes never duplicate rows between batches.
-                const result = await getScoreboard(limit + 1)
+                const previous = batches.current
+                const result = await getScoreboard(
+                    limit + 1,
+                    previous.map((page) => page.version)
+                )
                 if (cancelled) return
-                if (Array.isArray(result)) setRows(result)
-                setFailed(!Array.isArray(result))
+                if (!Array.isArray(result)) throw new Error(result.error)
+
+                const updated = result.map((page, index) => (page.rows ? page : previous[index]))
+                if (updated.length !== previous.length || updated.some((page, index) => page !== previous[index])) {
+                    batches.current = updated
+                    setRows(updated.flatMap((page) => page.rows ?? []))
+                }
+                setFailed(false)
             } catch {
                 if (!cancelled) setFailed(true)
             } finally {

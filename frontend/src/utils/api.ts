@@ -63,8 +63,13 @@ export async function postCommentVote(data: { commentId: number; vote: boolean }
 }
 
 // Scoreboard
-export async function getScoreboard(limit: number): Promise<ScoreboardProps[] | ErrorResponse> {
-    return await getWrapper({ path: `/scoreboard?limit=${Number(limit)}`, options: { cache: 'no-store' } })
+export async function getScoreboard(limit: number, versions: string[]): Promise<ScoreBatch[] | ErrorResponse> {
+    const query = new URLSearchParams({ limit: String(limit), versions: versions.join(',') })
+    const result = await getWrapper({ path: `/scoreboard?${query}`, options: { cache: 'no-store' } })
+    if (Array.isArray(result) && result[0] && 'score' in result[0]) {
+        return [{ version: '', rows: result }]
+    }
+    return result
 }
 
 // Exam Grades
