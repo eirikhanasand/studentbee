@@ -1,104 +1,60 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { updateTime } from '@utils/api'
+import { recordProgress } from '@utils/progress'
+
+const activityEvents = ['keydown', 'pointerdown', 'wheel', 'touchmove', 'input']
+const seconds = () => Math.floor(Date.now() / 1000)
 
 export default function TimeTracker() {
     const pathname = usePathname()
-    const accumulatedTimeRef = useRef(0)
-    const intervalRef = useRef<NodeJS.Timeout | null>(null)
-    const inactivityTimeoutRef = useRef<NodeJS.Timeout | null>(null)
-    const lastActivityRef = useRef(Date.now())
-    const [isFocused, setIsFocused] = useState(true)
-
-    const sendAccumulatedTime = async () => {
-        if (accumulatedTimeRef.current > 0) {
-            await updateTime(accumulatedTimeRef.current > 2 * 60 * 1000 ? 2 * 60 * 1000 : accumulatedTimeRef.current)
-            accumulatedTimeRef.current = 0
-        }
-    }
-
-    const startInterval = () => {
-        if (!intervalRef.current) {
-            intervalRef.current = setInterval(() => {
-                accumulatedTimeRef.current += 1000
-                if (accumulatedTimeRef.current >= 2 * 60 * 1000) {
-                    sendAccumulatedTime()
-                }
-            }, 1000)
-        }
-    }
-
-    const stopInterval = () => {
-        if (intervalRef.current) {
-            clearInterval(intervalRef.current)
-            intervalRef.current = null
-        }
-    }
+    const studying = /^\/(course\/[^/]+|edit|add)(\/|$)/.test(pathname)
 
     useEffect(() => {
-        const handleFocus = () => {
-            setIsFocused(true)
-        }
-        const handleBlur = () => {
-            setIsFocused(false)
-        }
-        const handleVisibilityChange = () => {
-            setIsFocused(!document.hidden)
+        if (!studying) return
+        let start = 0
+        let idleAt = 0
+
+        function flush() {
+            const end = Math.min(seconds(), idleAt)
+            while (start && start < end) {
+                const until = Math.min(start + 30, end)
+                void recordProgress({ start, end: until })
+                start = until
+            }
+            if (end === idleAt) start = 0
         }
 
-        window.addEventListener('focus', handleFocus)
-        window.addEventListener('blur', handleBlur)
-        document.addEventListener('visibilitychange', handleVisibilityChange)
+        function pause() {
+            flush()
+            start = 0
+        }
+
+        function activity(event: Event) {
+            if (!event.isTrusted || document.hidden || !document.hasFocus()) return
+            if (event instanceof KeyboardEvent && event.repeat) return
+            const now = seconds()
+            if (now >= idleAt) pause()
+            if (!start) start = now
+            idleAt = now + 30
+        }
+
+        const interval = window.setInterval(flush, 15000)
+        for (const event of activityEvents) window.addEventListener(event, activity, { passive: true })
+        window.addEventListener('blur', pause)
+        window.addEventListener('pagehide', pause)
+        document.addEventListener('visibilitychange', pause)
 
         return () => {
-            window.removeEventListener('focus', handleFocus)
-            window.removeEventListener('blur', handleBlur)
-            document.removeEventListener('visibilitychange', handleVisibilityChange)
+            pause()
+            window.clearInterval(interval)
+            for (const event of activityEvents) window.removeEventListener(event, activity)
+            window.removeEventListener('blur', pause)
+            window.removeEventListener('pagehide', pause)
+            document.removeEventListener('visibilitychange', pause)
         }
-    }, [])
-
-    useEffect(() => {
-        if (pathname.includes('/course/')) {
-            lastActivityRef.current = Date.now()
-            if (inactivityTimeoutRef.current) {
-                clearTimeout(inactivityTimeoutRef.current)
-            }
-            inactivityTimeoutRef.current = setTimeout(
-                () => {
-                    stopInterval()
-                },
-                2 * 60 * 1000
-            )
-        } else {
-            stopInterval()
-            if (inactivityTimeoutRef.current) {
-                clearTimeout(inactivityTimeoutRef.current)
-            }
-        }
-
-        return () => {
-            if (inactivityTimeoutRef.current) {
-                clearTimeout(inactivityTimeoutRef.current)
-            }
-        }
-    }, [pathname])
-
-    useEffect(() => {
-        if (isFocused && pathname.includes('/course/') && Date.now() - lastActivityRef.current < 2 * 60 * 1000) {
-            startInterval()
-        } else {
-            stopInterval()
-        }
-    }, [isFocused, pathname])
-
-    useEffect(() => {
-        return () => {
-            stopInterval()
-            sendAccumulatedTime()
-        }
-    }, [])
+    }, [studying])
 
     return null
 }

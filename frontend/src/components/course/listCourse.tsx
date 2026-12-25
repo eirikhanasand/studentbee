@@ -16,7 +16,9 @@ export default function ListCourse({ course, currentPath }: CourseItemProps) {
                 flex flex-row px-4 py-3 rounded-xl transition-all duration-200 gap-3 items-center group
                 ${
                     current
-                        ? 'bg-login-800 text-login-50 border-l-4 border-l-login shadow-md'
+                        ? `relative bg-login-800 text-login-50 pl-5 shadow-md
+                           before:absolute before:inset-y-0 before:left-0 before:w-3
+                           before:rounded-l-xl before:border-l-4 before:border-l-login`
                         : 'text-login-300 hover:bg-login-800/50 hover:text-login-100'
                 }
             `}

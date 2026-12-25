@@ -34,7 +34,7 @@ export default function Cards({ id, current, course }: CardsProps) {
     const [wait, setWait] = useState(card?.answers.length > 1 ? true : false)
     selectedRef.current = selected
 
-    const { navigate, checkAnswer } = useCardNavigation({
+    const { navigate, checkAnswer, revealAnswer } = useCardNavigation({
         current,
         id: id || 'PROG1001',
         card,
@@ -43,15 +43,18 @@ export default function Cards({ id, current, course }: CardsProps) {
         setAnimateAnswer,
         setSelected,
         selectedRef,
-        attempted,
         setAttempted,
         wait,
         setWait,
-        remainGreen,
         indexMapping
     })
 
-    const flashColor = animate === 'wrong' ? 'bg-red-800' : animate === 'correct' ? 'bg-green-500' : 'bg-login-900'
+    const flashColor =
+        animate === 'wrong'
+            ? 'bg-red-800'
+            : animate === 'correct'
+              ? 'bg-green-500'
+              : 'bg-login-900 border-login-700 text-login-200 hover:bg-login-800 hover:text-login-100'
 
     function markCourse() {
         sendMark({ courseId: id || 'PROG1001', learningBased: true })
@@ -85,6 +88,7 @@ export default function Cards({ id, current, course }: CardsProps) {
     }, [card])
 
     useEffect(() => {
+        if (!card) return
         ;(async () => {
             const response = await getComments(card.id)
             if (Array.isArray(response)) {
@@ -102,12 +106,11 @@ export default function Cards({ id, current, course }: CardsProps) {
         return (
             <div className='col-span-6 w-full h-full grid place-items-center'>
                 <div
-                    className='bg-login-100/10 backdrop-blur-md border border-login-100/20 rounded-2xl shadow-lg p-8 px-100
+                    className='bg-login-100/10 backdrop-blur-md border border-login-100/20 rounded-2xl shadow-lg p-4 sm:p-8
                     w-full max-w-md text-center gap-6 grid place-items-center self-center'
                 >
                     <h1 className='text-xl font-semibold'>Course Unavailable</h1>
-                    <h1 className='px-16'>The course is currently unavailable. Please try again later.</h1>
-                    <h1 className='text-sm'>Details: {course}</h1>
+                    <p>Please try again later.</p>
                 </div>
             </div>
         )
@@ -138,18 +141,6 @@ export default function Cards({ id, current, course }: CardsProps) {
                         Mark
                     </button>
                 </div>
-            </div>
-        )
-    }
-
-    if (current === -1) {
-        const length = cards.length
-
-        return (
-            <div className='w-full h-full grid place-items-center col-span-6'>
-                <h1 className='text-xl'>
-                    Course {course.code} completed ({length} {length > 1 ? 'cards' : 'card'}).
-                </h1>
             </div>
         )
     }
@@ -192,6 +183,7 @@ export default function Cards({ id, current, course }: CardsProps) {
     }
 
     function showAnswers() {
+        revealAnswer()
         if (JSON.stringify(remainGreen) === JSON.stringify(card.answers)) {
             setAttempted([])
             setRemainGreen([])
@@ -202,7 +194,7 @@ export default function Cards({ id, current, course }: CardsProps) {
     }
 
     return (
-        <div className='w-full h-full flex flex-col gap-4 col-span-6'>
+        <div className='w-full h-full contain-[size] flex flex-col gap-2 col-span-6'>
             {id && (
                 <Question
                     card={card}
@@ -210,7 +202,6 @@ export default function Cards({ id, current, course }: CardsProps) {
                     comments={comments}
                     current={current}
                     selected={selected}
-                    animateAnswer={animateAnswer}
                     attempted={attempted}
                     remainGreen={remainGreen}
                     wait={wait}
@@ -223,7 +214,6 @@ export default function Cards({ id, current, course }: CardsProps) {
                     handleVote={handleVote}
                     setSelected={setSelected}
                     setAttempted={setAttempted}
-                    setRemainGreen={setRemainGreen}
                     setShowComments={setShowComments}
                     showAnswers={showAnswers}
                 />

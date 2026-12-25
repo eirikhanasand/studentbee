@@ -106,11 +106,11 @@ export default function Alternative({ card, setCard, alternativeIndex, setAltern
             </div>
             {alternativeIndex < 9 && (
                 <button
-                    className='flex items-center justify-center gap-2 w-full py-2 text-login-400 hover:text-white
-                        hover:bg-login-700 rounded-lg transition-colors text-sm'
+                    className='inline-flex h-7 cursor-pointer items-center gap-1 self-start rounded-md px-1
+                        text-xs text-login-200 transition-colors hover:text-login-50'
                     onClick={handleAddAlternative}
                 >
-                    <Plus size={16} />
+                    <Plus size={14} aria-hidden='true' />
                     Add alternative
                 </button>
             )}

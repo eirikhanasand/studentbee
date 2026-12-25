@@ -2,68 +2,45 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { Menu, Pencil } from 'lucide-react'
+import { BookOpen, List, Plus, SquarePen } from 'lucide-react'
 
 export default function Header() {
     const path = usePathname()
     const course = path.split('/')[2] || ''
-    const [isStudy, setIsStudy] = useState(path.includes('study') || path.includes('files'))
-
-    useEffect(() => {
-        setIsStudy(path.includes('study') || path.includes('files'))
-    }, [path])
+    const isStudy = path.includes('study') || path.includes('files')
+    const tab = 'flex h-8 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors'
+    const active = 'bg-login-800 text-login-50 shadow-sm'
+    const inactive = 'text-login-200 hover:bg-login-800/60 hover:text-login-50'
+    const action = 'grid size-8 place-items-center rounded-lg text-login-200 hover:bg-login-800 hover:text-login-50 transition-colors'
 
     return (
-        <div className='bg-login-900 md:p-2 rounded-2xl border border-login-800/50 shadow-sm'>
-            <div className='grid grid-cols-2 gap-2 justify-items-center mb-2'>
+        <div className='@container flex items-center gap-1 rounded-xl border border-login-800/50 bg-login-900 p-1.5 shadow-sm'>
+            <div className='grid flex-1 grid-cols-2 gap-1'>
                 <Link
                     href={course && course != 'study' ? `/course/${course}` : '/'}
-                    className={`
-                        w-full rounded-xl px-4 py-2 content-center flex text-lg items-center gap-2
-                        justify-center transition-all duration-200
-                        ${
-                            isStudy
-                                ? 'bg-transparent text-login-400 hover:text-login-200 hover:bg-login-800/50'
-                                : 'bg-login-800 text-login-50 shadow-sm border border-login-700/50 cursor-default'
-                        }
-                    `}
+                    aria-current={!isStudy ? 'page' : undefined}
+                    className={`${tab} ${isStudy ? inactive : active}`}
                 >
-                    <Menu className='w-5 h-5' />
-                    <span className='text-sm font-medium'>Browse</span>
+                    <List size={16} aria-hidden='true' className={isStudy ? '' : 'text-login'} />
+                    <span className='sr-only @min-[14rem]:not-sr-only'>Browse</span>
                 </Link>
                 <Link
                     href={`/course/${course}/study`}
-                    className={`
-                        w-full rounded-xl px-4 py-2 flex text-lg items-center gap-2 justify-center transition-all duration-200
-                        ${
-                            !isStudy
-                                ? 'bg-transparent text-login-400 hover:text-login-200 hover:bg-login-800/50'
-                                : 'bg-login-800 text-login-50 shadow-sm border border-login-700/50 cursor-default'
-                        }
-                    `}
+                    aria-current={isStudy ? 'page' : undefined}
+                    className={`${tab} ${isStudy ? active : inactive}`}
                 >
-                    <Pencil className='w-5 h-5' />
-                    <span className='text-sm font-medium'>Study</span>
+                    <BookOpen size={16} aria-hidden='true' className={isStudy ? 'text-login' : ''} />
+                    <span className='sr-only @min-[14rem]:not-sr-only'>Study</span>
                 </Link>
             </div>
-            <CourseHeader />
-        </div>
-    )
-}
-
-function CourseHeader() {
-    return (
-        <div className='hidden lg:flex! flex-col gap-2 p-1'>
-            <div className='flex justify-between items-center px-1'>
-                <h1 className='text-xs font-bold text-login-400 uppercase tracking-wider'>Courses</h1>
-                <Link href='/add/course' className='text-xs text-login-300 hover:text-login-100 transition-colors'>
-                    + Add
+            <div className='flex items-center border-l border-login-700 pl-1'>
+                <Link href='/edit' className={action} title='Edit courses' aria-label='Edit courses'>
+                    <SquarePen size={16} aria-hidden='true' />
+                </Link>
+                <Link href='/add/course' className={action} title='Add course' aria-label='Add course'>
+                    <Plus size={18} aria-hidden='true' />
                 </Link>
             </div>
-            <Link href='/edit' className='hidden rounded-md lg:grid! text-base self-center bg-login-300/10 lg:px-2 2xl:px-4'>
-                Edit
-            </Link>
         </div>
     )
 }

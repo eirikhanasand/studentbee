@@ -1,15 +1,14 @@
+import { toggleAnswer } from '@utils/navigation'
 import React, { Dispatch, SetStateAction } from 'react'
 
 type AlternativesProps = {
     selected: number[]
     setSelected: Dispatch<SetStateAction<number[]>>
-    animateAnswer: string
-    checkAnswer: (input: number[], attempted: number[], setAttempted: Dispatch<SetStateAction<number[]>>) => void
+    checkAnswer: (input: number[], next?: boolean) => void
     attempted: number[]
     setAttempted: Dispatch<SetStateAction<number[]>>
     answers: number[]
     remainGreen: number[]
-    setRemainGreen: Dispatch<SetStateAction<number[]>>
     wait: boolean
     indexMapping: number[]
     shuffledAlternatives: string[]
@@ -17,14 +16,12 @@ type AlternativesProps = {
 
 export default function Alternatives({
     selected,
-    animateAnswer,
     checkAnswer,
     attempted,
     setAttempted,
     answers,
     setSelected,
     remainGreen,
-    setRemainGreen,
     wait,
     indexMapping,
     shuffledAlternatives
@@ -32,30 +29,11 @@ export default function Alternatives({
     function getColor(index: number): string {
         const originalIndex = indexMapping[index]
         if (remainGreen.includes(originalIndex)) {
-            return 'bg-green-500'
+            return 'bg-green-500/65'
         }
 
-        if (!wait) {
-            for (let i = 0; i < attempted.length; i++) {
-                if (answers.includes(originalIndex) && attempted.includes(originalIndex)) {
-                    return 'bg-green-500'
-                }
-            }
-        }
-
-        if (!wait) {
-            if (attempted.includes(originalIndex) && !answers.includes(originalIndex)) {
-                return 'bg-red-800'
-            }
-        }
-
-        if (animateAnswer === originalIndex.toString()) {
-            if (animateAnswer === answers.toString()) {
-                if (!remainGreen.includes(originalIndex)) {
-                    setRemainGreen([...remainGreen, originalIndex])
-                }
-                return 'bg-green-500'
-            }
+        if (!wait && attempted.includes(originalIndex)) {
+            return answers.includes(originalIndex) ? 'bg-green-500/65' : 'bg-red-800/75'
         }
 
         if (selected.includes(originalIndex)) {
@@ -66,25 +44,20 @@ export default function Alternatives({
     }
 
     return (
-        <div className='w-full'>
+        <div className='grid w-full gap-2'>
             {shuffledAlternatives.map((answer, index) => (
                 <button
                     key={index}
+                    data-answer
                     onClick={() => {
                         const originalIndex = indexMapping[index]
-                        checkAnswer([originalIndex], attempted, setAttempted)
-                        setSelected(
-                            answers.length > 1
-                                ? selected.includes(originalIndex)
-                                    ? selected.filter((alternative) => alternative !== originalIndex)
-                                    : [...selected, originalIndex]
-                                : [originalIndex]
-                        )
-                        setAttempted((prev) => [...prev, originalIndex])
+                        checkAnswer([originalIndex])
+                        if (answers.length > 1) setAttempted([])
+                        setSelected(toggleAnswer(selected, originalIndex, answers.length > 1))
                     }}
-                    className={`${getColor(index)} cursor-pointer rounded-lg text-sm flex flex-rows-auto text-left p-2 mb-2 w-full`}
+                    className={`${getColor(index)} cursor-pointer rounded-lg text-sm flex items-center gap-2 text-left p-2 w-full`}
                 >
-                    <h1 className='h-full pr-2 text-md grid place-items-center text-login-300'>{index + 1}</h1>
+                    <span className='min-w-[2ch] text-right tabular-nums text-login-300'>{index + 1}</span>
                     {answer}
                 </button>
             ))}

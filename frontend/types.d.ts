@@ -32,6 +32,7 @@ type Card = {
     alternatives: string[]
     answers: number[]
     vote?: boolean | null
+    hasVotes?: boolean
     source: string | null
     theme: string | null
     rating: number
@@ -57,7 +58,13 @@ type CardComment = {
 }
 
 // Scoreboard
+type ScoreBatch = {
+    version: string
+    rows: ScoreboardProps[] | null
+}
+
 type ScoreboardProps = {
+    rank: number
     name: string
     score: number
     time: number

@@ -1,5 +1,5 @@
 import Editor from '@components/editor/editor'
-import { Trash2, CheckSquare, Square } from 'lucide-react'
+import { Trash2, CheckSquare, Square, Plus } from 'lucide-react'
 import { Dispatch, SetStateAction, useRef } from 'react'
 import Alternative from './alternative'
 
@@ -107,6 +107,8 @@ export default function AddCard({
                 <div className='bg-login-800 rounded-lg p-2 border border-login-700'>
                     <Editor
                         placeholder='Enter question...'
+                        className='[&_h1.text-lg]:text-xs [&_h1.text-lg]:font-normal
+                            [&_h1.text-lg]:mb-1 [&_h1.text-lg]:text-[#505050]'
                         courseId={courseId}
                         value={card.question.split('\n')}
                         customSaveLogic={true}
@@ -181,14 +183,16 @@ export default function AddCard({
             </div>
 
             <button
-                className={
-                    isSaved || isEmpty || !card.question
-                        ? 'w-full py-3 text-white font-bold rounded-lg transition-colors mt-4 bg-login-700 hover:bg-login-700/90'
-                        : 'w-full py-3 text-white font-bold rounded-lg transition-colors mt-4 bg-login hover:bg-login/80'
-                }
+                className={`inline-flex h-8 shrink-0 cursor-pointer items-center gap-1.5 self-end rounded-lg
+                    px-3 text-sm font-medium transition-colors ${
+                        isSaved || isEmpty || !card.question
+                            ? 'bg-login-800 text-login-200 hover:text-login-100'
+                            : 'bg-login/10 text-login hover:bg-login/20'
+                    }`}
                 onClick={handleSubmit}
             >
-                {isEditing ? 'Update Card' : 'Add Card'}
+                {!isEditing && <Plus size={16} aria-hidden='true' />}
+                {isEditing ? 'Update card' : 'Add card'}
             </button>
         </div>
     )

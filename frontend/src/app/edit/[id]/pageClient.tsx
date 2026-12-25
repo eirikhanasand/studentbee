@@ -7,7 +7,7 @@ import Header from '@components/editor/header'
 import { getCookie } from 'utilbee'
 import { getCourse } from '@parent/src/utils/fetch'
 import { deleteCourse, updateCourse } from '@utils/api'
-import { X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Eraser, Eye, EyeOff, X } from 'lucide-react'
 import { ChangeEvent, Dispatch, SetStateAction, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
@@ -26,8 +26,7 @@ export default function PageClient({ course, id }: { course: Course; id: string 
     const [displayDelete, setDisplayDelete] = useState(false)
     const [error, setError] = useState<string>('')
     const { condition: message, setCondition: setMessage } = useClearStateAfter()
-    const [showText, setShowText] = useState(true)
-    const [onlyNotes, setOnlyNotes] = useState(false)
+    const [notesView, setNotesView] = useState<'split' | 'hidden' | 'full'>('split')
     const [alternativeIndex, setAlternativeIndex] = useState(0)
     const router = useRouter()
     const textareaRefs = useRef<(HTMLTextAreaElement | null)[]>([])
@@ -164,40 +163,44 @@ export default function PageClient({ course, id }: { course: Course; id: string 
         setEditingIndex(-1)
     }
 
-    function hideText() {
-        setShowText(!showText)
-        if (onlyNotes) {
-            setOnlyNotes(false)
-        }
-    }
-
-    function toggleOnlyNotes() {
-        if (!onlyNotes) {
-            setShowText(true)
-        }
-        setOnlyNotes(!onlyNotes)
-    }
+    const onlyNotes = notesView === 'full'
+    const showText = notesView !== 'hidden'
+    const ExpandIcon = onlyNotes ? ArrowLeft : ArrowRight
+    const expandLabel = onlyNotes ? 'Restore split view' : 'Expand notes'
+    const action = 'grid size-8 cursor-pointer place-items-center rounded-lg hover:bg-login-700 hover:text-login-50'
+    const heading = 'text-xs font-semibold uppercase tracking-wider text-login-100'
 
     return (
-        <div className='w-full h-[calc(100%-1.2rem)] flex flex-col gap-2 mt-4 overflow-hidden'>
+        <div className='w-full h-full contain-[size] flex flex-col gap-2 overflow-hidden'>
             <Header
                 code={code}
-                clearCard={clearCard}
                 editing={editing}
                 setEditing={setEditing}
-                hideText={hideText}
                 handlePublish={handleSubmit}
                 handleDelete={() => setDisplayDelete(true)}
-                toggleOnlyNotes={toggleOnlyNotes}
-                onlyNotes={onlyNotes}
-                cardCount={editing.cards.length}
                 publishDisabled={isSaveDisabled}
             />
 
-            <div className='flex-1 grid grid-cols-10 gap-2 overflow-hidden'>
+            <div className='flex-1 grid auto-rows-max gap-2 overflow-auto lg:auto-rows-auto lg:grid-cols-10 lg:grid-rows-1'>
                 {showText && (
-                    <div className={`${onlyNotes ? 'col-span-10' : 'col-span-3'} bg-login-900 rounded-lg p-4 flex flex-col h-full`}>
-                        <h1 className='text-sm text-login-300 mb-4 uppercase tracking-wider font-semibold'>Notes</h1>
+                    <div
+                        className={`${onlyNotes ? 'lg:col-span-10' : 'lg:col-span-3'}
+                            flex min-h-56 flex-col rounded-lg bg-login-900 px-4 pb-4 lg:min-h-0`}
+                    >
+                        <div className='flex h-12 shrink-0 items-center text-login-100'>
+                            <h2 className={`${heading} mr-auto`}>Notes</h2>
+                            <button className={action} title='Hide notes' aria-label='Hide notes' onClick={() => setNotesView('hidden')}>
+                                <EyeOff size={16} />
+                            </button>
+                            <button
+                                className={action}
+                                title={expandLabel}
+                                aria-label={expandLabel}
+                                onClick={() => setNotesView(onlyNotes ? 'split' : 'full')}
+                            >
+                                <ExpandIcon size={16} />
+                            </button>
+                        </div>
                         <textarea
                             value={editing.notes}
                             onChange={handleTextChange}
@@ -211,10 +214,25 @@ export default function PageClient({ course, id }: { course: Course; id: string 
                 {!onlyNotes && (
                     <>
                         <div
-                            className={`${showText ? 'col-span-5' : 'col-span-8'}
-                            bg-login-900 rounded-lg p-4 flex flex-col h-full overflow-hidden`}
+                            className={`${showText ? 'lg:col-span-5' : 'lg:col-span-8'}
+                                flex min-h-96 flex-col overflow-hidden rounded-lg bg-login-900 px-4 pb-4 lg:min-h-0`}
                         >
-                            <h1 className='text-sm text-login-300 mb-4 uppercase tracking-wider font-semibold'>Card Editor</h1>
+                            <div className='flex h-12 shrink-0 items-center gap-2 text-login-100'>
+                                {!showText && (
+                                    <button
+                                        className={action}
+                                        title='Show notes'
+                                        aria-label='Show notes'
+                                        onClick={() => setNotesView('split')}
+                                    >
+                                        <Eye size={16} />
+                                    </button>
+                                )}
+                                <h2 className={heading}>Card editor</h2>
+                                <button className={`${action} ml-auto`} title='Clear form' aria-label='Clear form' onClick={clearCard}>
+                                    <Eraser size={16} />
+                                </button>
+                            </div>
                             <AddCard
                                 courseId={id}
                                 card={card}
@@ -228,7 +246,7 @@ export default function PageClient({ course, id }: { course: Course; id: string 
                             />
                         </div>
 
-                        <div className='col-span-2 h-full overflow-hidden'>
+                        <div className='h-80 overflow-hidden lg:col-span-2 lg:h-full'>
                             <Cards card={card} cards={editing.cards} setEditing={setEditing} handleClick={handleClick} />
                         </div>
                     </>

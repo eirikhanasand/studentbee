@@ -15,7 +15,7 @@ export async function proxy(req: NextRequest) {
         if (!validToken) {
             validToken = await tokenIsValid(token)
             if (!validToken) {
-                return NextResponse.redirect(new URL('/api/logout', req.url))
+                return NextResponse.redirect(new URL(appConfig.authPath.logout, req.url))
             }
         }
     }

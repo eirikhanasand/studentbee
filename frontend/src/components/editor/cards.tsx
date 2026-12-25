@@ -16,10 +16,10 @@ export default function Cards({ card: editCard, cards, setEditing, handleClick }
     }
 
     return (
-        <div className='w-full h-full bg-login-900 rounded-lg p-4 flex flex-col'>
-            <div className='flex justify-between items-center mb-4'>
-                <h1 className='text-xl font-bold text-white'>Cards</h1>
-                <span className='bg-login-800 text-login-300 px-2 py-1 rounded-full text-sm'>{cards.length}</span>
+        <div className='w-full h-full bg-login-900 rounded-lg px-4 pb-4 flex flex-col'>
+            <div className='flex justify-between items-center h-12 shrink-0'>
+                <h2 className='text-xs font-semibold uppercase tracking-wider text-login-100'>Cards</h2>
+                <span className='bg-login-600 text-login-100 px-2 py-0.5 rounded-full text-xs'>{cards.length}</span>
             </div>
             <div className='flex-1 overflow-auto noscroll space-y-2'>
                 {cards.map((card: Card, index: number) => {

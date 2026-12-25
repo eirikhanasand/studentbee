@@ -1,28 +1,11 @@
 import { PageContainer } from 'uibee/components'
-import { getScoreboard } from '@utils/api'
-import ListHeader from '@components/scoreboard/listHeader'
-import ScoreBoardEntry from '@components/scoreboard/scoreboardEntry'
+import Leaderboard from '@components/scoreboard/leaderboard'
 
-export default async function Page() {
-    const scoreboard = await getScoreboard()
-
+export default function Page() {
     return (
-        <PageContainer title='Scoreboard'>
+        <PageContainer title='Scoreboard' innerClassName='min-w-0 max-sm:[&>h1]:text-3xl'>
             <div className='w-full h-full flex justify-start'>
-                {!Array.isArray(scoreboard) || scoreboard.length === 0 ? (
-                    <h1 className='text-login-200 mt-10 text-xl'>The scoreboard is empty.</h1>
-                ) : (
-                    <div className='w-full max-w-7xl mt-8 overflow-hidden rounded-lg border border-login-700 shadow-lg'>
-                        <table className='w-full text-left border-collapse'>
-                            <ListHeader />
-                            <tbody className='divide-y divide-login-700'>
-                                {scoreboard.map((user: ScoreboardProps, index: number) => (
-                                    <ScoreBoardEntry key={index} user={user} index={index} />
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-                )}
+                <Leaderboard />
             </div>
         </PageContainer>
     )

@@ -7,12 +7,11 @@ type HandleNavigationProps = {
     router: AppRouterInstance
     setAnimateAnswer: Dispatch<SetStateAction<string>>
     setSelected: Dispatch<SetStateAction<number[]>>
-    checkAnswer: (input: number[], attempted: number[], setAttempted: Dispatch<SetStateAction<number[]>>, next?: true) => void
+    checkAnswer: (input: number[], next?: boolean) => void
     id: string | undefined
     card: Card
     cards: Card[]
     selectedRef: RefObject<number[]>
-    attempted: number[]
     setAttempted: Dispatch<SetStateAction<number[]>>
     wait: boolean
     setWait: Dispatch<SetStateAction<boolean>>
@@ -29,6 +28,11 @@ type animate200msProps = {
     setAnimateAnswer: Dispatch<SetStateAction<string>>
 }
 
+export function toggleAnswer(selected: number[], index: number, multiple: boolean) {
+    if (!multiple) return [index]
+    return selected.includes(index) ? selected.filter((value) => value !== index) : [...selected, index]
+}
+
 // Handles navigation for the cards component
 export default function handleCardsNavigation({
     direction,
@@ -41,7 +45,6 @@ export default function handleCardsNavigation({
     card,
     cards,
     selectedRef,
-    attempted,
     setAttempted,
     wait,
     setWait,
@@ -52,17 +55,13 @@ export default function handleCardsNavigation({
     }
 
     function handleKey(key: string) {
-        // Animates the answer
-        animate200ms({ key, setAnimateAnswer })
-
         // Gets the original index using indexMapping
         const originalIndex = indexMapping[Number(key)]
 
-        // Checks the answer using the original index
-        checkAnswer([originalIndex], attempted, setAttempted)
-
-        // Updates the selected state with the original index
-        setSelected((prev) => (card.answers.length > 1 ? [...prev, originalIndex] : [originalIndex]))
+        if (originalIndex === undefined) return
+        checkAnswer([originalIndex])
+        if (card.answers.length > 1) setAttempted([])
+        setSelected((prev) => toggleAnswer(prev, originalIndex, card.answers.length > 1))
     }
 
     switch (direction) {
@@ -85,11 +84,10 @@ export default function handleCardsNavigation({
             setSelected([])
             break
         case 'next':
-            checkAnswer(selectedRef.current, attempted, setAttempted, true)
+            checkAnswer(selectedRef.current, true)
             animate200ms({ key: 'next', setAnimateAnswer })
 
             if (wait) {
-                setAttempted([...attempted, ...selectedRef.current])
                 setWait(false)
             }
 
@@ -191,6 +189,11 @@ export function handleKeyDown({ event, navigate }: HandleKeyDownProps) {
     const activeElement = document.activeElement
     if (activeElement?.tagName === 'INPUT' || activeElement?.tagName === 'TEXTAREA') {
         return
+    }
+
+    if (event.key === 'Enter') {
+        if (activeElement?.closest('a, button:not([data-answer])')) return
+        event.preventDefault()
     }
 
     switch (event.key) {

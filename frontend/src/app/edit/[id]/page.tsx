@@ -12,8 +12,8 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
                 <div
                     className={`
                     bg-login-100/10 backdrop-blur-md border border-login-100/20
-                    rounded-2xl shadow-lg p-8 px-100 w-full max-w-md text-center
-                    flex flex-col items-center gap-4'
+                    rounded-2xl shadow-lg p-4 sm:p-8 w-full max-w-md text-center
+                    flex flex-col items-center gap-4
                 `}
                 >
                     <h1>Course not found.</h1>
