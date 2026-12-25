@@ -1,14 +1,26 @@
 import { humanizeTime } from '@utils/time'
+import type { JSX } from 'react'
 
-export default function ScoreBoardEntry({ user, rank }: { user: ScoreboardProps; rank: number }) {
+type ScoreBoardEntryProps = {
+    user: ScoreboardProps
+    rank: number
+}
+
+export default function ScoreBoardEntry({ user, rank }: ScoreBoardEntryProps): JSX.Element {
+    const time = humanizeTime(user.time)
+
+    let rankColor = 'text-login-200'
+    if (rank === 1) rankColor = 'text-yellow-500'
+    else if (rank === 2) rankColor = 'text-gray-400'
+    else if (rank === 3) rankColor = 'text-amber-600'
+    else if (rank <= 10) rankColor = 'text-login'
+
     return (
-        <tr className='border-b border-current/5 last:border-0 hover:bg-current/5'>
-            <td className='px-2 py-3 text-center opacity-70'>#{rank}</td>
-            <td className='max-w-24 truncate px-2' title={user.name}>
-                {user.name}
-            </td>
-            <td className='px-2 text-center font-mono text-xs whitespace-nowrap opacity-80 sm:text-sm'>{humanizeTime(user.time)}</td>
-            <td className='px-2 text-center'>{user.score}</td>
+        <tr className='bg-login-600 hover:bg-login-500/60 transition-colors border-b border-login-700 last:border-0'>
+            <td className={`px-6 py-4 font-bold text-xl text-center ${rankColor}`}>#{rank}</td>
+            <td className='px-6 py-4 font-medium text-login-50 truncate max-w-xs'>{user.name}</td>
+            <td className='px-6 py-4 text-login-200 font-mono text-sm text-center'>{time}</td>
+            <td className='px-6 py-4 font-bold text-login text-lg text-center'>{user.score}</td>
         </tr>
     )
 }

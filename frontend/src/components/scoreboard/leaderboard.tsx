@@ -52,7 +52,7 @@ export default function Leaderboard() {
             ([entry]) => {
                 if (entry.isIntersecting) setLimit((size) => size + batch)
             },
-            { root: sentinel.current.parentElement, rootMargin: '160px' }
+            { rootMargin: '160px' }
         )
         observer.observe(sentinel.current)
         return () => observer.disconnect()
@@ -64,10 +64,10 @@ export default function Leaderboard() {
             {!loaded && <p>Loading scores…</p>}
             {loaded && !failed && !rows.length && <p>No scores yet.</p>}
             {rows.length > 0 && (
-                <div className='min-h-0 overflow-auto rounded-xl border border-current/10'>
-                    <table className='w-full text-left tabular-nums'>
+                <div className='w-full max-w-7xl mt-8 overflow-x-auto rounded-lg border border-login-700 shadow-lg'>
+                    <table className='w-full text-left border-collapse'>
                         <ListHeader />
-                        <tbody>
+                        <tbody className='divide-y divide-login-700'>
                             {rows.slice(0, limit).map((user, index) => (
                                 <ScoreBoardEntry key={index} user={user} rank={user.rank ?? index + 1} />
                             ))}
