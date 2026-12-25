@@ -5,8 +5,9 @@ type ButtonsProps = {
 }
 
 export default function Buttons({ animateAnswer, navigate, flashColor }: ButtonsProps) {
-    const button =
-        'rounded-xl flex w-full p-3 font-medium text-sm leading-6 transition-all duration-200 shadow-sm border items-center justify-center'
+    const button = `rounded-xl flex w-full p-3 cursor-pointer font-medium 
+    text-sm leading-6 transition-all duration-200 shadow-sm border items-center 
+    justify-center`
 
     return (
         <div className='w-full flex shrink-0 gap-2'>

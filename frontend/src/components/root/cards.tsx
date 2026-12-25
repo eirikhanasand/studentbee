@@ -51,7 +51,12 @@ export default function Cards({ id, current, course }: CardsProps) {
         indexMapping
     })
 
-    const flashColor = animate === 'wrong' ? 'bg-red-800' : animate === 'correct' ? 'bg-green-500' : 'bg-login-900'
+    const flashColor =
+        animate === 'wrong'
+            ? 'bg-red-800'
+            : animate === 'correct'
+              ? 'bg-green-500'
+              : 'bg-login-900 border-login-700 text-login-200 hover:bg-login-800 hover:text-login-100'
 
     function markCourse() {
         sendMark({ courseId: id || 'PROG1001', learningBased: true })
@@ -202,7 +207,7 @@ export default function Cards({ id, current, course }: CardsProps) {
     }
 
     return (
-        <div className='w-full h-full [contain:size] flex flex-col gap-2 col-span-6'>
+        <div className='w-full h-full contain-[size] flex flex-col gap-2 col-span-6'>
             {id && (
                 <Question
                     card={card}
