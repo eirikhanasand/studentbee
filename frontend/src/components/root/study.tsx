@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { BookOpen, FileText, Info } from 'lucide-react'
 import Editor from '../editor/editor'
 import MarkAsMultipleChoice from './markAsMultipleChoice'
 import { updateFile } from '@parent/src/utils/fetchClient'
@@ -27,25 +28,38 @@ export default function Study({ courseCode, courseId, fileId, value }: StudyProp
     }
 
     return (
-        <div className='col-span-8 bg-login-900 rounded-2xl p-8 h-full overflow-auto noscroll border border-login-800/50 shadow-sm'>
-            <div className='flex flex-cols justify-between items-center mb-6 pb-4 border-b border-login-800/50'>
-                <h1 className='text-2xl font-bold text-login-100'>
-                    Learning Material <span className='text-login-400 text-lg font-normal'>for {courseCode}</span>
-                </h1>
+        <section className='col-span-full flex min-h-0 flex-col gap-4 overflow-auto rounded-2xl bg-login-900 p-4 sm:p-6'>
+            <header className='flex flex-wrap items-center justify-between gap-3'>
+                <div className='flex flex-wrap items-center gap-2'>
+                    <BookOpen size={20} className='text-login' aria-hidden='true' />
+                    <h1 className='text-lg font-semibold'>Learning material</h1>
+                    <span className='rounded-md bg-login-600 px-2 py-1 font-mono text-xs text-login-100'>{courseCode}</span>
+                </div>
                 <MarkAsMultipleChoice courseId={courseCode} />
-            </div>
-            <p className='text-md text-login-300 mb-6 bg-login-950/50 p-4 rounded-lg border border-login-800/30'>
-                This course allows examination aids, and is not a multiple choice based exam.
+            </header>
+            <p className='flex items-start gap-2 text-sm text-login-100'>
+                <Info size={16} className='mt-0.5 shrink-0' aria-hidden='true' />
+                This exam allows study aids and does not use multiple-choice questions.
             </p>
-            <Editor
-                courseId={String(courseId ?? '')}
-                value={value}
-                customSaveLogic={true}
-                save={save}
-                className='min-h-[68vh]'
-                placeholderClassName='placeholder-login-50'
-                onChange={handleChange}
-            />
-        </div>
+            {fileId ? (
+                <Editor
+                    key={fileId}
+                    courseId={String(courseId ?? '')}
+                    value={value}
+                    customSaveLogic={true}
+                    save={save}
+                    className='min-h-48 flex-1 overflow-auto rounded-xl border border-login-600 bg-login-800 p-4
+                        focus-within:border-login/50 sm:p-5 [&_h1.text-lg]:text-login-100'
+                    placeholder='Start writing in Markdown…'
+                    placeholderClassName='min-h-32 placeholder:text-login-200'
+                    onChange={handleChange}
+                />
+            ) : (
+                <div className='flex min-h-48 flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-login-600 bg-login-800'>
+                    <FileText className='text-login-200' size={32} aria-hidden='true' />
+                    <p className='text-sm text-login-100'>No study file is open.</p>
+                </div>
+            )}
+        </section>
     )
 }
