@@ -98,9 +98,9 @@ function GetQuestions({ cards, current, id }: QuestionsProps) {
     }
 
     return (
-        <div className='flex h-full flex-col gap-4 py-1'>
+        <div className='flex h-full flex-col gap-2'>
             <h1 className='text-lg font-semibold text-login-100 pl-2'>Questions</h1>
-            <div className='flex min-h-0 flex-col gap-2 overflow-y-auto noscroll px-1'>
+            <div className='flex min-h-0 flex-col gap-2 overflow-y-auto noscroll'>
                 {cards.map((card, i) => {
                     const index = i + 1
                     const isActive = current === i

@@ -50,9 +50,9 @@ export default function Question({
     shuffledAlternatives
 }: QuestionProps) {
     return (
-        <div className='w-full h-full bg-login-900 rounded-2xl p-6 md:p-8 flex flex-col shadow-sm border border-login-800/50'>
-            <div className='relative w-full min-h-0 flex-1 overflow-auto mb-2 noscroll flex flex-col gap-4'>
-                <div className='flex justify-between items-center w-full pb-4 border-b border-login-800/50 mb-2'>
+        <div className='w-full min-h-0 flex-1 bg-login-900 rounded-2xl p-6 md:p-8 flex flex-col shadow-sm border border-login-800/50'>
+            <div className='relative w-full min-h-0 flex-1 overflow-auto mb-2 noscroll flex flex-col gap-2'>
+                <div className='flex justify-between items-center w-full pb-4 border-b border-login-800/50'>
                     <span
                         className={`text-xs font-medium px-3 py-1 rounded-full border 
                         ${
@@ -68,12 +68,12 @@ export default function Question({
                     </h1>
                 </div>
 
-                <div className='mb-6'>
+                <div className='max-h-[45%] shrink-0 overflow-y-auto noscroll'>
                     {card.answers.length > 1 && <h1 className='text-login-400 text-sm mb-2 italic'>Select all correct answers</h1>}
 
                     <div
                         className='text-lg leading-relaxed text-login-200 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-login-50
-                        [&_h1]:mb-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-login-50 [&_h2]:mb-3 [&_p]:mb-4 [&_ul]:list-disc
+                        [&_h1]:mb-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-login-50 [&_h2]:mb-3 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_ul]:list-disc
                         [&_ul]:pl-5 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4 [&_strong]:text-login-50 [&_strong]:font-bold
                         [&_code]:bg-login-950 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded-md [&_code]:text-login-100
                         [&_code]:font-mono [&_code]:text-sm [&_pre]:bg-login-950 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto
@@ -82,7 +82,7 @@ export default function Question({
                         <Markdown displayEditor={false} handleDisplayEditor={() => {}} markdown={card.question} />
                     </div>
                 </div>
-                <div className='flex-1 flex flex-col gap-6'>
+                <div key={card.id} className='min-h-16 flex-1 overflow-y-auto noscroll'>
                     <Alternatives
                         selected={selected}
                         animateAnswer={animateAnswer}

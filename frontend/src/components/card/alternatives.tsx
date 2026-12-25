@@ -66,7 +66,7 @@ export default function Alternatives({
     }
 
     return (
-        <div className='w-full'>
+        <div className='grid w-full gap-2'>
             {shuffledAlternatives.map((answer, index) => (
                 <button
                     key={index}
@@ -82,9 +82,9 @@ export default function Alternatives({
                         )
                         setAttempted((prev) => [...prev, originalIndex])
                     }}
-                    className={`${getColor(index)} cursor-pointer rounded-lg text-sm flex flex-rows-auto text-left p-2 mb-2 w-full`}
+                    className={`${getColor(index)} cursor-pointer rounded-lg text-sm flex items-center gap-2 text-left p-2 w-full`}
                 >
-                    <h1 className='h-full pr-2 text-md grid place-items-center text-login-300'>{index + 1}</h1>
+                    <span className='min-w-[2ch] text-right tabular-nums text-login-300'>{index + 1}</span>
                     {answer}
                 </button>
             ))}

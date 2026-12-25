@@ -30,7 +30,7 @@ export default async function Course(props: { params: Promise<{ id?: string[] }>
             <div className='hidden md:grid! rounded-lg col-span-3 sm:col-span-2 max-h-[calc((100vh-var(--h-navbar))-1rem)]'>
                 <CourseList />
             </div>
-            <div className='col-span-8 h-full overflow-auto grid place-items-center w-full gap-2'>
+            <div className='col-span-full md:col-span-8 h-full overflow-auto grid place-items-center w-full gap-2'>
                 <CourseClient
                     course={'error' in course ? null : course}
                     id={id}

@@ -21,7 +21,7 @@ export default async function CourseList() {
 
     return (
         <div className='w-full h-full overflow-hidden flex flex-col'>
-            <div className='w-full h-full flex flex-col gap-4 overflow-hidden'>
+            <div className='w-full h-full flex flex-col gap-2 overflow-hidden'>
                 <Header />
                 <div className='overflow-auto flex-1 rounded-2xl'>
                     <StudyOrTest courses={courses as Courses[]} currentPath={''} />
