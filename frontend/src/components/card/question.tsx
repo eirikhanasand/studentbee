@@ -50,17 +50,20 @@ export default function Question({
     shuffledAlternatives
 }: QuestionProps) {
     return (
-        <div className={`w-full min-h-0 flex-1 bg-login-900 rounded-2xl px-6 
-            pt-6 pb-4 md:px-8 md:pt-8 flex flex-col shadow-sm border 
-        border-login-800/50`}>
+        <div
+            className={`w-full min-h-0 flex-1 bg-login-900 rounded-2xl px-6
+            pt-6 pb-4 md:px-8 md:pt-8 flex flex-col shadow-sm border
+            border-login-800/50`}
+        >
             <div className='relative w-full min-h-0 flex-1 overflow-auto mb-2 noscroll flex flex-col gap-2'>
                 <div className='flex justify-between items-center w-full pb-4 border-b border-login-800/50'>
                     <span
                         className={`text-xs font-medium px-3 py-1 rounded-full border 
-                        ${card.answers.length > 1
+                        ${
+                            card.answers.length > 1
                                 ? 'bg-login-800 text-login-100 border-login-700'
                                 : 'bg-login-950 text-login-400 border-login-800'
-                            }`}
+                        }`}
                     >
                         {card.answers.length > 1 ? 'Multiple Choice' : 'Question'}
                     </span>
@@ -80,7 +83,7 @@ export default function Question({
                         [&_code]:font-mono [&_code]:text-sm [&_pre]:bg-login-950 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto
                         [&_pre]:mb-4 [&_a]:text-blue-400 [&_a]:underline hover:[&_a]:text-blue-300'
                     >
-                        <Markdown displayEditor={false} handleDisplayEditor={() => { }} markdown={card.question} />
+                        <Markdown displayEditor={false} handleDisplayEditor={() => {}} markdown={card.question} />
                     </div>
                 </div>
                 <div key={card.id} className='min-h-16 flex-1 overflow-y-auto noscroll'>
