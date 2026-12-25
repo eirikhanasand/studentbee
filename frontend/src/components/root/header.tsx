@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { Menu, Pencil } from 'lucide-react'
+import { Menu, Pencil, Plus, SquarePen } from 'lucide-react'
 
 export default function Header() {
     const path = usePathname()
@@ -53,16 +53,16 @@ export default function Header() {
 }
 
 function CourseHeader() {
+    const action = 'grid size-8 place-items-center rounded-lg text-login-200 hover:bg-login-800 hover:text-login-50 transition-colors'
+
     return (
-        <div className='hidden lg:flex! flex-col gap-2 p-1'>
-            <div className='flex justify-between items-center px-1'>
-                <h1 className='text-xs font-bold text-login-400 uppercase tracking-wider'>Courses</h1>
-                <Link href='/add/course' className='text-xs text-login-300 hover:text-login-100 transition-colors'>
-                    + Add
-                </Link>
-            </div>
-            <Link href='/edit' className='hidden rounded-md lg:grid! text-base self-center bg-login-300/10 lg:px-2 2xl:px-4'>
-                Edit
+        <div className='hidden lg:flex! items-center gap-1 pl-2'>
+            <h1 className='mr-auto text-xs font-bold text-login-200 uppercase tracking-wider'>Courses</h1>
+            <Link href='/edit' className={action} title='Edit courses' aria-label='Edit courses'>
+                <SquarePen size={16} aria-hidden='true' />
+            </Link>
+            <Link href='/add/course' className={action} title='Add course' aria-label='Add course'>
+                <Plus size={20} aria-hidden='true' />
             </Link>
         </div>
     )
